@@ -46,10 +46,9 @@ with sync_playwright() as pw:
         print(engine.name,"TIFF imports passed")
         browser.close()
 
-# Packaging regression: both standalone and ZIP remain offline, and every ZIP includes the launcher.
+# Public source archive includes the standalone app and default-browser launcher.
 launcher=Path("Open-EmberPixel.cmd").read_text()
-workflow=Path(".github/workflows/release.yml").read_text()
 assert "UrlAssociations\\https\\UserChoice" in launcher
 assert "Start-Process -FilePath $browser" in launcher
 assert "chrome.exe" not in launcher.lower() and "firefox.exe" not in launcher.lower()
-assert 'zip "$name.zip" "$name.html" Open-EmberPixel.cmd' in workflow
+assert Path("index.html").is_file() and Path("Open-EmberPixel.cmd").is_file()

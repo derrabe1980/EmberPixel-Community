@@ -10,7 +10,7 @@ EmberPixel is an independent, community-driven tool originally built by Raven Ka
 
 1. [Download the project ZIP](https://github.com/derrabe1980/EmberPixel-Community/archive/refs/heads/main.zip) or clone the repository.
 2. Extract the archive and open `index.html` in your preferred modern desktop browser. On Windows, `Open-EmberPixel.cmd` opens your registered default HTTPS browser.
-3. Read the [user manual](USER-MANUAL.md), especially the DPI calibration section, before your first engraving.
+3. Read the [Illustrated User Guide](USER-MANUAL.md), especially the DPI calibration section, before your first engraving. A printable HTML edition is included at 'docs/guide.html' when you download the current repository ZIP.
 
 No installation, account, password, or internet connection is required to use the extracted app. All image processing and saved settings are local to your browser.
 

@@ -1,10 +1,12 @@
-# EmberPixel User Manual
+# EmberPixel Illustrated User Manual
 
-**For version 2.33.2 alpha** · [Download source](https://github.com/derrabe1980/EmberPixel-Community/archive/refs/heads/main.zip) · [Project home](README.md)
+**For version 2.33.2 public community alpha** · [Download source](https://github.com/derrabe1980/EmberPixel-Community/archive/refs/heads/main.zip) · [Project home](README.md)
 
 EmberPixel prepares images for laser engraving in your own desktop browser. This guide starts with establishing a verified engraving DPI, then takes you through your first photo. You do not need to repeat machine calibration for every image.
 
 > **Pre-beta:** Real-world machine validation is still in progress. EmberPixel does not connect to, configure or operate a laser. Follow your machine's documentation, use approved materials and verified layer settings, maintain protection and extraction, and supervise every engraving. Never treat a simulated preview or a test-sheet score as proof of a safe or optimal physical job.
+
+Some screenshots were captured in earlier alpha builds demonstrating the same controls; the written instructions and newer crop/size screenshots cover 2.33.2. Any sample DPI rankings shown are illustrations, not machine recommendations.
 
 ## Contents
 
@@ -21,15 +23,16 @@ EmberPixel prepares images for laser engraving in your own desktop browser. This
 
 Calibration sheet sizing: new exports fit within 100 mm width × 150 mm height. Patterns are generated directly at their specified native DPI, not scaled after dithering. PNG resolution metadata and the exact dimensions in the filename and import instructions agree within rounding. If laser software ignores PNG resolution metadata, manually enter those dimensions before engraving. For previous full-size scans, select the correct earlier layout under Scan layout. Large low-DPI enhanced lists may require fewer rows to keep coded labels readable.
 
-
 ### 1A. Open the app locally
 
-1. Download the repository as a ZIP using **Code > Download ZIP**, or clone it.
+1. Open the [public 2.33.2 release](https://github.com/derrabe1980/EmberPixel-Community/releases/tag/v2.33.2) and download **Source code (zip)**, or use **Code > Download ZIP** from the repository.
 2. Extract the ZIP. Open `index.html` in a current desktop browser (Firefox or Chromium). Windows users can run `Open-EmberPixel.cmd` to use their default browser.
 3. The sample landscape opens. Leave it in place while calibrating; you do not need to upload a photo.
 4. Choose **Profiles & tools** in the toolbar.
 
 No account or internet connection is needed to use the extracted application.
+
+![Opening EmberPixel with the sample landscape and Profiles & tools button](docs/screenshots/01-open.jpg)
 
 ### 1B. Understand DPI before testing
 
@@ -57,9 +60,11 @@ Your goal is to establish a practical, verified **machine/head DPI default**, se
 4. For example, enter `150, 200, 250, 300` in the custom list. You can enter 2–20 distinct whole-number DPI values within 61–2540, subject to your machine's supported range and the app's image limits. The labels follow the order entered.
 5. Choose the download that fits your test method.
 
+![Compare DPI with an example custom four-row enhanced target](docs/screenshots/02-compare-dpi.jpg)
 
 *The DPI values, target preview and downloads are together in Compare DPI.*
 
+![Generated combined screening sheet with DPI labels and registration marks](docs/screenshots/02b-combined-target.jpg)
 
 *Example target for illustration only; download your own PNG or native ZIP from the application.*
 
@@ -90,11 +95,13 @@ Your goal is to establish a practical, verified **machine/head DPI default**, se
 6. If the automatic result is wrong, enter the actual DPI values manually, choose the matching target design, try **Auto-register markers**, or choose **Four-corner correction** and click the outer corners clockwise from the top left. **Use original photo** resets alignment. Check the preview before proceeding.
 7. Choose **Analyze rows**. If alignment or scan quality is rejected, retake the photo rather than forcing unreliable measurements.
 
+![Scan review and Analyze rows controls](docs/screenshots/03-scan-review.jpg)
 
 *This screenshot uses generated test artwork to demonstrate the controls, not a physical engraving result. Upload your own engraved targets for a real calibration.*
 
 ### 1F. Interpret and verify the result
 
+![Example combined screening candidate ranking](docs/screenshots/03b-screening-results.jpg)
 
 *Demonstration using digital test artwork, not a real engraving; the displayed candidate is not a recommended machine setting.*
 
@@ -115,6 +122,7 @@ Once you have confirmed a candidate from a real native engraving:
 4. Check the saved status and close/reopen the app to confirm the DPI and mm/dot load correctly. A saved editable project can still restore its own DPI.
 5. Use **Export machine defaults JSON** to store a backup. Browser local storage can differ when the HTML file is renamed, moved, opened in another browser or upgraded. Import this backup into the new copy.
 
+![Machine DPI defaults form](docs/screenshots/04-machine-default.jpg)
 
 *Illustrative form values only; the confirmation box must stay unchecked until a real native test verifies the selected DPI.*
 
@@ -130,7 +138,9 @@ Once your startup DPI is established, the four numbered tabs guide every routine
 4. Leave your verified machine DPI in place unless this particular job calls for a different value. DPI and mm/dot are linked; the final pixel count is rounded to whole pixels. For example, 100 × 150 mm at 254 DPI is 1000 × 1500 pixels.
 5. Optional: use **Circular crop** for round blanks, freehand masks or background removal, and + Text/+ Image layers for lettering/logos. All layers share the artwork's tone, dither and inversion processing. The output canvas remains rectangular; masked areas are blank.
 
+![Integrated crop handles and trim controls](docs/screenshots/05-crop.jpg)
 
+![Output size, linked dimensions, DPI and whole-millimeter export controls](docs/screenshots/05b-size-controls.jpg)
 
 *Crop in the preview, with trimming controls at the left. Apply before continuing.*
 
@@ -138,16 +148,21 @@ Once your startup DPI is established, the four numbered tabs guide every routine
 
 Open **Crop** and choose **Crop rectangle**. Under **Crop to physical size**, select millimeters or inches and enter your canvas width and height, for example 6.875 x 10 in. Select **Fit crop to size**. The largest centered crop with that exact shape is selected without distortion. Drag the rectangle to position it, or drag a handle to resize proportionally. **Unlock crop shape** returns to free-form trim. Select **Apply crop** to adopt the crop and its requested output dimensions, or **Cancel** to discard the changes. Changing units converts the entered values; a new fit is required after editing the size. M-Laser still receives whole-mm canvas dimensions, shown in the crop summary (175 x 254 mm in the example), with your selected sizing mode. DPI is unchanged.
 
+![Crop rectangle with exact 6.875 by 10-inch physical dimensions](docs/screenshots/05e-physical-crop.jpg)
+
 ### Remove an unwanted background (2.33.2 Alpha)
 
 In **Image & size**, select **Remove background**. Choose **Auto erase edge color** for simple backgrounds or click a connected region to erase it. Adjust Color tolerance and rerun Auto, or choose **Erase** and **Restore** in the Tool menu for brush cleanup. Edge refinement erases one or two additional preview pixels; use sparingly for hair and fur. Choose red overlay, white, black or transparent **Mask preview** to inspect the cutout. These are editing previews only; removed areas always export as unmarked white pixels, including with inversion. The eraser is local color-based segmentation, not a semantic AI model, so complex backgrounds may require manual cleanup. Choose **Crop to remaining subject** to trim the frame with a small margin. Select **Apply crop** to keep changes, **Cancel** to discard them, or **Restore all masked areas** to clear the mask. Project save preserves the mask. Review the output before engraving.
+
+![Background removal with red mask overlay](docs/screenshots/05c-background-eraser.jpg)
+
+![White mask preview of the remaining subject](docs/screenshots/05d-background-cutout.jpg)
 
 ## 3. Choose a material and pattern
 
 1. Open **Material & style**.
 2. Select **Surface** to estimate how the marks may appear on the intended material (for example, Basswood). A simulated surface, grain and dot spread do not change the exported pixels. They are visual estimates, not proof of the engraving depth or shade.
 3. Choose an artwork style or leave auto-detection on. Choose a dithering pattern. For a light mark on a dark material, consider **Invert image**. It changes actual output; check **Show raw dots** to inspect polarity and avoid double inversion.
-
 
 Dithering turns gray tones into a pattern of dark/light marks. Use the visual preview to compare, then verify on scrap.
 
@@ -167,6 +182,8 @@ Dithering turns gray tones into a pattern of dark/light marks. Use the visual pr
 
 No one pattern wins on every image or material. Do not dither an already dithered export again.
 
+![Material and style controls alongside the proof](docs/screenshots/06-material.jpg)
+
 ## 4. Fine-tune and preview
 
 Select **Recommendations**. EmberPixel analyzes the visible crop and layers and proposes adjustments suited to the selected surface and artwork type.
@@ -177,8 +194,9 @@ Select **Recommendations**. EmberPixel analyzes the visible crop and layers and 
 - Drag the before/after divider to compare the framed source against the proof. Toggle **Show raw dots** to inspect what exports, or pause the loupe to see actual export pixels after processing. The normal preview is reduced in resolution for responsiveness; full output can differ slightly at fine scale.
 - Check the histogram/clipping warnings. Solid areas can be intentional, but inspect crushed shadows and washed-out highlights. For an exact comparison, export and open the PNG at 100%.
 
-
 *Review suggestions; the app will not automatically apply them.*
+
+![Recommendations showing current and suggested values](docs/screenshots/07-recommendations.jpg)
 
 ## 5. Export and check the file
 
@@ -188,6 +206,7 @@ Select **Recommendations**. EmberPixel analyzes the visible crop and layers and 
 4. For a large artwork that needs parts, **Slice into PNG tiles** produces a ZIP with individual numbered tiles and `layout.csv` after dithering the full canvas. Confirm every tile's physical size and alignment.
 5. Save the file before closing the browser.
 
+![Export tab with the current proof and image download options](docs/screenshots/08-export.jpg)
 
 ### M-Laser / PIC Convert transfer checklist
 
@@ -233,7 +252,7 @@ The photo is an estimate of appearance and tonal response, not beam width or saf
 | App does not open | Extract the ZIP and open index.html in a modern desktop browser. Try another supported browser if needed. |
 | DPI labels not recognized | Use a current enhanced EmberPixel target with all registration marks; choose correct scan type/design, manually enter row values and correct corners. |
 | Scan says low contrast or alignment failed | Retake a straight-on, uniformly lit, higher-resolution scan; verify actual patch width and row labels. |
-| Machine default did not persist | Use the same normal (not private) browser and website, check saved status, then import your machine-default JSON backup if needed. |
+| Machine default did not persist | Use the same normal (not private) browser and local HTML location, check saved status, then import your machine-default JSON backup if needed. |
 | Material curve paused | Check the selected DPI and exact machine/head/material/fixed setup fields. Retest if conditions differ. |
 | Export is much larger than expected | Check dimensions, unit, DPI and pixel count. Browser memory or receiver limits may be lower than the app limit. Close extra tabs; reduce size/resolution if appropriate. |
 | TIFF will not import | Classic grayscale/RGB/indexed TIFF with supported compression is accepted; unsupported TIFF types (including BigTIFF/float) need conversion. Only page one loads and 16-bit input becomes 8-bit for this photo workflow. |
@@ -243,6 +262,7 @@ The photo is an estimate of appearance and tonal response, not beam width or saf
 
 **Feedback:** Open **Profiles & tools → Feedback**, choose a category, describe the issue and use **Preview report** then **Download report**. Review optional diagnostic details before sharing. Nothing is automatically sent. Include the app version, browser, OS, converter version, exact steps, image dimensions and actual result. Screenshots are helpful; remove private information and attach the reviewed report to a [GitHub issue](https://github.com/derrabe1980/EmberPixel-Community/issues). A GitHub account is needed to file an issue, but not to download or use EmberPixel.
 
+![Feedback form for a bug or improvement report](docs/screenshots/09-feedback.jpg)
 
 ---
 

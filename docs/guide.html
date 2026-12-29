@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>EmberPixel 2.33.2 Public Community Alpha - Illustrated User Guide</title>
+<style>
+@page {size:letter;margin:.42in .48in}
+*{box-sizing:border-box}body{font:10.4pt/1.33 Arial,Helvetica,sans-serif;color:#24272a;margin:0}
+.page{position:relative;page-break-after:always;height:10.08in;padding-bottom:.35in}.page:last-child{page-break-after:auto}
+header{display:flex;justify-content:space-between;border-bottom:2px solid #e9a441;padding:0 0 7px;margin:0 0 13px;font-size:10pt;font-weight:bold;letter-spacing:.04em}
+header b{color:#ad601a}header span{color:#62686d;font-size:9pt}
+h1{font-size:24pt;line-height:1.1;margin:0 0 8px;letter-spacing:-.04em}
+.lede{font-size:11.5pt;color:#50575b;margin:0 0 12px}h2{font-size:13pt;margin:10px 0 5px}
+p{margin:6px 0}ol,ul{padding-left:1.25em;margin:6px 0 11px}li{padding-left:.12em;margin-bottom:5px}
+a{color:#924812;font-weight:bold;text-decoration:none}figure{margin:8px 0;min-width:0}
+figure img{max-width:100%;height:auto;border:.6px solid #a7afb1;border-radius:4px;display:block;margin:auto;object-fit:contain}
+figcaption{font-size:9pt;color:#4e5456;line-height:1.28;margin:5px 0;text-align:center}
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:15px;align-items:start}.split figure{margin:2px 0 0}
+.access{grid-template-columns:1.4fr .9fr;align-items:center}.access img{max-height:2.18in}
+.focus{grid-template-columns:.85fr 1.15fr}.focus img{max-height:7.02in;width:auto}.focus li{margin-bottom:10px}
+.target{grid-template-columns:1.15fr 1fr}.target img{max-height:3.75in}
+.two-pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two-pics img{max-height:4.45in}
+.wide img{width:100%;max-height:4.75in;object-fit:contain}
+.size{grid-template-columns:1.5fr .7fr;gap:14px;align-items:center}.size img{max-height:2.65in}
+.cropwide img{max-height:3.77in;width:auto}
+.last{grid-template-columns:1.2fr .9fr}.last img{max-height:4.5in}.last h2{margin-top:3px}
+.compact li{margin-bottom:3px}aside{border-left:4px solid #e69a32;background:#fff5e5;padding:8px 11px;margin:10px 0;font-size:10pt;line-height:1.35}
+footer{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;border-top:1px solid #bdc2c4;padding-top:7px;color:#555e62;font-size:9pt}
+</style>
+<body>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header>
+<h1>Start here: open EmberPixel</h1>
+<p class="lede">Free, open-source photo preparation for laser engraving. Download once and run offline, without an account, password or installer.</p>
+<ol><li>Open <a href="https://github.com/derrabe1980/EmberPixel-Community/releases/tag/v2.33.2">EmberPixel 2.33.2 public alpha on GitHub</a> and download <strong>Source code (zip)</strong> under Assets.</li><li>Extract the ZIP. Open <strong>index.html</strong> in a modern desktop browser (Firefox or Chromium). On Windows, <strong>Open-EmberPixel.cmd</strong> opens your default browser.</li><li>Leave the sample landscape in place. Choose <strong>Profiles &amp; tools</strong> to calibrate the laser head before preparing your own photo.</li></ol><p>Some illustrations show earlier alpha builds with the same controls; this guide covers 2.33.2.</p>
+<figure class="wide"><img src="screenshots/01-open.jpg" alt="EmberPixel opening screen"><figcaption>The opening screen: use <strong>Profiles &amp; tools</strong> in the top toolbar to start calibration.</figcaption></figure>
+<aside><strong>Alpha testing:</strong> EmberPixel prepares images only. It does not operate your laser or determine safe machine parameters. Verify settings and dimensions on suitable scrap; follow your machine manual and safety procedures.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>1 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Create a DPI comparison</h1><p class="lede">Establish a reliable machine/head DPI baseline before preparing your first photo.</p>
+<div class="split focus"><div><ol><li>Open <strong>Profiles &amp; tools → Compare DPI</strong>.</li><li>Choose the <strong>Enhanced</strong> target (tone, detail, dot and edge targets).</li><li>Select <strong>Custom DPI list</strong> for your own values, or <strong>Evenly spaced range</strong> for minimum, maximum and count.</li><li>Enter 2–20 distinct whole-number DPI values supported by your equipment: for example, <strong>150, 200, 250, 300</strong>. Use fewer rows if labels become too small.</li><li>Review dimensions and preview. For true machine comparison, choose <strong>Download native DPI rows ZIP</strong>. For screening, choose <strong>Download combined test PNG</strong>.</li></ol><aside>DPI controls dot spacing: mm/dot = 25.4 ÷ DPI. Higher DPI does not automatically mean better engraving.</aside></div>
+<figure><img src="screenshots/02-compare-dpi.jpg" alt="Compare DPI panel"><figcaption>Compare DPI: four example rows in a custom list.</figcaption></figure></div>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>2 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Engrave your test targets</h1><p class="lede">Use actual native scan intervals to determine the best machine setting.</p>
+<div class="split target"><div><h2>Native rows ZIP (preferred)</h2><ol><li>Extract the ZIP and read <strong>layout.csv</strong> and <strong>range.json</strong>.</li><li>Import every row at its listed whole-mm size and native DPI/interval. Keep the supplied order and positions.</li><li>If your laser software cannot assign different intervals by row, run each as a separate job. Preserve the dots: do not re-dither, resample or invert.</li><li>Keep the machine, head, lens, focus, material and established safe settings consistent. Record the setup in Profiles.</li></ol></div>
+<figure><img src="screenshots/02b-combined-target.jpg" alt="Example four-row generated sheet"><figcaption>Generated 150 / 200 / 250 / 300 DPI screening target. Illustration only; download your own file.</figcaption></figure></div>
+<h2>Combined PNG (preliminary screening)</h2>
+<p>One PNG is convenient, but all rows engrave at one carrier DPI. It simulates dot grids; it cannot physically change the machine interval between rows. For this example the combined sheet is <strong>100 × 82 mm at 300 DPI</strong>. Use the exact dimensions and carrier DPI shown by EmberPixel; test layouts fit within <strong>100 × 150 mm</strong>.</p>
+<aside><strong>Confirm the winner.</strong> A combined-sheet candidate is only a starting point. Engrave the leading candidates separately at their own true native DPI before storing a verified machine default.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>3 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Scan and analyze the test</h1><p class="lede">The app reads coded row labels and estimates the best candidate from the engraved results.</p>
+<ol><li>Photograph or scan the entire engraved set, flat and straight-on, under even lighting. Keep all labels and registration marks visible. Each tonal strip should span at least 330 pixels across its patches.</li><li>Return to <strong>Compare DPI</strong>. Select the correct <strong>Scanned sheet type</strong> (native actual tests or combined screening) and matching layout. Restore range.json if available.</li><li>Choose <strong>Load one photo or scan of the engraved set</strong>. Check the detected labels and overlay. If wrong, enter the actual DPI values, try Auto-register markers or Four-corner correction.</li><li>Choose <strong>Analyze rows</strong>. Review warnings and inspect the physical engraving. Retake poor scans instead of forcing a result.</li></ol>
+<div class="two-pics"><figure><img src="screenshots/03-scan-review.jpg" alt="Scan review"><figcaption>Verify row labels and alignment; then choose Analyze rows.</figcaption></figure><figure><img src="screenshots/03b-screening-results.jpg" alt="Illustrative screening result"><figcaption>Example screening result from unengraved digital test artwork.</figcaption></figure></div>
+<aside>The displayed candidate is not a recommended DPI or proof of a physical engraving. Confirm the winning native intervals on real scrap.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>4 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Store your verified machine DPI</h1><p class="lede">Save once and EmberPixel will use the default on future visits in the same browser.</p>
+<div class="split focus"><div><ol><li>After confirming the best native engraving result, select <strong>Store verified machine DPI…</strong> in native results or <strong>Machine DPI defaults</strong> beside the DPI field on step 1.</li><li>Enter the machine make/model, laser head, rated power, optics/lens (if relevant) and verified native DPI.</li><li>Check confirmation only after an actual native test, then select <strong>Store verified DPI as startup default</strong>.</li><li>Close and reopen EmberPixel; confirm the default loads. Export <strong>machine defaults JSON</strong> as a backup.</li></ol><aside>Keep separate CO₂ and fiber machine/head/optics records. Reuse the verified baseline rather than testing every image. Recheck when optics, focus or machine setup changes.</aside></div>
+<figure><img src="screenshots/04-machine-default.jpg" alt="Machine DPI defaults"><figcaption>Illustrative fields only. Confirmation remains unchecked until a real native test verifies the setting.</figcaption></figure></div>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>5 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Prepare your first image</h1><p class="lede">Use the four-step workflow once you have saved a machine DPI.</p>
+<div class="split size"><div><ol><li>Choose <strong>Open image</strong> and select a photo or artwork. PNG, JPEG, BMP, WebP and supported classic TIFF are accepted.</li><li>Choose <strong>Crop</strong> above the preview. Drag the handles, adjust trim, then choose <strong>Apply crop</strong>.</li><li>In <strong>Image &amp; size</strong>, enter width or height in mm. Keep <strong>Link output size to crop ratio</strong> checked to preserve proportions.</li><li>Confirm saved DPI and mm/dot. Select <strong>Whole-mm sizing</strong>: Fill canvas (default, borderless center crop), Preserve image (white padding), or Stretch to fit (independent resize). Review the live proof for the final whole-mm export.</li></ol></div>
+<figure><img src="screenshots/05b-size-controls.jpg" alt="Size and DPI controls"><figcaption>Output size, linked proportions, DPI and whole-mm export settings.</figcaption></figure></div>
+<figure class="cropwide"><img src="screenshots/05-crop.jpg" alt="Image crop editor"><figcaption>Crop view: drag handles on the image, then choose Apply crop.</figcaption></figure>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>6 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Choose material and style</h1><p class="lede">Step 2: decide how the prepared dots should represent your artwork.</p>
+<ol><li>Choose <strong>Material &amp; style</strong>. Select the surface that matches your engraving.</li><li>Choose an artwork style (soft tones, fine detail or logo/line art) and dithering pattern. Treat recommendations as a starting point, not machine settings.</li><li>Use the before/after slider to compare original and estimated finish. Turn on <strong>Show raw dots</strong> to inspect the actual black/white mark pattern.</li></ol>
+<figure class="wide"><img src="screenshots/06-material.jpg" alt="Material and style controls"><figcaption>Material &amp; style: surface, artwork style, pattern and before/after preview.</figcaption></figure>
+<aside>Normal output marks darker parts of the image. Invert only when needed; do not invert a second time in the receiving software.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>7 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Review recommendations and detail</h1><p class="lede">Step 3: adjust the image without changing your verified machine baseline.</p>
+<ol><li>Select <strong>Recommendations</strong>. Review the current and suggested values.</li><li>Apply changes only if they suit the artwork. Use manual sliders to adjust gamma, contrast, clarity and sharpening, and Undo to compare.</li><li>Inspect fine detail with the loupe or 1:1 zoom and check raw dots. The material preview is illustrative, not a physical guarantee.</li></ol>
+<figure class="wide"><img src="screenshots/07-recommendations.jpg" alt="Recommendations panel"><figcaption>Recommendations: suggested processing values and the live before/after proof.</figcaption></figure>
+<aside>Change DPI per project only if necessary; a project override does not replace your saved machine default. Optional material calibration is separate from machine DPI calibration.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>8 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Export and verify in M-Laser</h1><p class="lede">Step 4: download a prepared file, then check it in your laser software.</p>
+<ol><li>Select <strong>Export</strong>. Review physical dimensions, DPI, pixel count and filename.</li><li>Choose <strong>PNG – M-Laser photos</strong> for most photo work. BMP and SVG are available where supported.</li><li>In M-Laser/PIC Convert, import at the exact displayed whole-mm canvas size. Use <strong>Bitmap Algorithm → None</strong> for pre-dithered files and verify native interval. Preserve polarity and original dots.</li><li>Check the receiving preview for orientation, dimensions, pixel count and margins. Do a software import check, then verify on suitable scrap using established safe settings.</li></ol>
+<figure class="wide"><img src="screenshots/08-export.jpg" alt="Export tab"><figcaption>Export view: dimensions, naming, PNG download and final proof.</figcaption></figure>
+<aside>Example: 31.2 × 52.3 mm artwork exports as a 32 × 53 mm canvas. Select Fill canvas (default, center crop), Preserve image (white padding), or Stretch to fit (may distort proportions) in Image &amp; size. Do not resize the dot grid. EmberPixel does not generate controller-ready machine code.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>9 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Save your work and send feedback</h1><p class="lede">Help improve the alpha by reporting the actual engraving result and the steps you used.</p>
+<div class="split last"><div><h2>Keep backups</h2><ul><li><strong>Save project / Open project:</strong> editable image and adjustments.</li><li><strong>Machine DPI defaults → Export machine defaults JSON:</strong> backup verified DPI.</li><li><strong>Profiles:</strong> save reusable settings and material-specific profiles.</li><li>Settings are local to the browser and device; private browsing or clearing data can remove them.</li></ul><h2>Report a problem</h2><ol><li>Open <strong>Profiles &amp; tools → Feedback</strong>.</li><li>Choose a category; describe laser/material, exact steps, expected outcome and actual result.</li><li>Choose Preview report and Download report. Review it, remove private details and attach the reviewed report to a <a href="https://github.com/derrabe1980/EmberPixel-Community/issues">GitHub issue</a>.</li></ol></div>
+<figure><img src="screenshots/09-feedback.jpg" alt="Feedback form"><figcaption>Feedback form: nothing is automatically transmitted.</figcaption></figure></div>
+<h2>Quick troubleshooting</h2><ul class="compact"><li>App does not open: extract the ZIP and open index.html in a supported modern desktop browser.</li><li>Incorrect row labels or alignment: select the correct target/layout and retake the scan.</li><li>Wrong size: verify mm, pixel count and native DPI/interval in receiving software.</li><li>TIFF rejected: convert unsupported BigTIFF, floating-point or unusual TIFF formats to PNG or supported classic TIFF.</li></ul>
+<aside>Keep source photos and projects separately. Never put credentials, private customer artwork or sensitive information in feedback reports.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>10 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Erase a background before engraving</h1>
+<p class="lede">In Image &amp; size, choose Remove background to open the mask editor. The source photograph is preserved.</p>
+<ol class="compact"><li>Click <strong>Auto erase edge color</strong> for a simple background, or click unwanted connected color regions. Adjust Color tolerance and rerun Auto.</li><li>Use <strong>Erase</strong> and <strong>Restore</strong> brushes for cleanup. Edge refinement expands the erased area by one or two preview pixels; use sparingly.</li><li>Try white, black, transparent or red overlay under <strong>Mask preview</strong>. These are previews only; erased areas always export as unmarked white even with Invert.</li><li>Optionally select <strong>Crop to remaining subject</strong>. Select Apply crop to keep the mask, Cancel to discard the draft, or Restore all masked areas to clear it.</li></ol>
+<figure style="margin:8px 0"><img style="max-height:4.15in" src="screenshots/05c-background-eraser.jpg" alt="Mask editor with a red auto-erased background and unmasked blue subject"><figcaption>Auto eraser on a simple test image. Red indicates the pixels that will not engrave.</figcaption></figure>
+<aside><strong>Review the cutout:</strong> Automatic detection uses dominant edge color, not a semantic AI model. Detailed fur, hair or busy backgrounds may require brush cleanup. The same masking rules apply to exports and saved projects.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>11 / 12</span></footer></section>
+<section class="page">
+<header><div>EMBER<b>PIXEL</b></div><span>PUBLIC ALPHA 2.33.2</span></header><h1>Crop to your canvas dimensions</h1>
+<p class="lede">Choose the crop shape using the physical size of the item you intend to engrave.</p>
+<ol><li>Open <strong>Crop</strong> and keep the tool set to <strong>Crop rectangle</strong>.</li><li>Under <strong>Crop to physical size</strong>, select Millimeters or Inches, then type the width and height. Example: 6.875 x 10 in.</li><li>Click <strong>Fit crop to size</strong>. The selection is centered and locked to the requested aspect ratio. Drag the box to reposition it or drag its handles to resize proportionally.</li><li>Click <strong>Apply crop</strong> to set both the crop and the requested output dimensions. <strong>Unlock crop shape</strong> allows free-form trim; <strong>Cancel</strong> discards the draft.</li></ol>
+<figure style="margin:8px 0"><img style="max-height:4.15in" src="screenshots/05e-physical-crop.jpg" alt="Crop editor with Inches selected, width 6.875, height 10, and portrait selection"><figcaption>Exact 6.875 x 10-inch crop with the matching portrait selection. The summary also shows the export canvas.</figcaption></figure>
+<aside><strong>M-Laser size:</strong> Crop shape and requested dimensions are precise; the export still follows whole-mm sizing. A 6.875 x 10-inch crop is 174.625 x 254 mm, so the M-Laser file is 175 x 254 mm. DPI stays unchanged. Select your preferred Whole-mm sizing mode and verify the final proof.</aside>
+<footer>Raven Kaw Studios | Public community alpha | Illustrated user guide <span>12 / 12</span></footer></section>
+</body></html>

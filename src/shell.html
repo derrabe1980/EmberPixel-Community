@@ -1,0 +1,535 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+PHRpdGxlPkVtYmVyUGl4ZWw8L3RpdGxlPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMxMzE5MUYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iI0ZGNjIyRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDIgOTZDMjEgOTQgOSA4MSA5IDY0QzkgNDIgMzcgMzMgMzYgNVE1NyAxNiA2MSAzNkwyOSA3M0w0NiA2NFY4M0g2MFY5MVE1MSA5NiA0MiA5NloiLz48cGF0aCBmaWxsPSIjRkZBQjM2IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik01MyA2MEw5NCAyM0w3MSA2MFogTTUyIDY1SDY1Vjc4SDUyWiBNNzEgNjZIODJWNzdINzFaIE02NiA4M0g3NVY5Mkg2NlogTTY3IDE2SDc3VjI2SDY3WiBNODMgNkg5MFYxM0g4M1oiLz48L2c+PC9zdmc+">
+<title>EmberPixel • Offline engraving studio</title>
+<style>
+[hidden]{display:none!important}.stage{grid-template:100% / 100%}*{box-sizing:border-box}body{margin:0;background:#11161c;color:#ebf0e9;font:15px/1.45 system-ui;accent-color:#ffc57f}
+header,section,aside{background:#1b232b;border:1px solid #34404b;padding:18px;border-radius:16px}
+header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-radius:0;padding:15px 3vw}
+b{font-size:23px;letter-spacing:-1px}span,output,strong{color:#ffc57f}small,p,footer{color:#b7cac6;font-size:13px}
+main{display:grid;grid-template-columns:320px 1fr;gap:16px;margin:20px auto;width:96%;max-width:1700px}
+article{align-self:start;min-width:0}
+button,select,input[type=number],#filename{background:#28343f;color:inherit;border:1px solid #465859;border-radius:8px;padding:9px;font:inherit;max-width:100%}
+button,select{cursor:pointer}button:hover{border-color:#ffc57f}button:disabled{opacity:.4}.primary{background:#ffc57f;color:#211b14;font-weight:bold}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#ffb769;margin:0 0 12px}
+hr{border:0;border-top:1px solid #364344;margin:19px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+input[type=number],input[type=range],aside select{width:100%;margin:5px 0}output{float:right}
+.stage{height:clamp(240px,47vh,740px);overflow:auto;display:grid;place-items:safe center;background:radial-gradient(#394646 1px,transparent 1px) 0 0/14px 14px,#11161c;border-radius:9px;margin:14px 0}
+canvas{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#result.zoom{max-width:none;max-height:none;image-rendering:pixelated}
+section{min-width:0}footer{margin:14px 0}#status{margin-left:auto}#stats{overflow-wrap:anywhere}
+@media(max-width:960px){main{grid-template-columns:265px 1fr}article>.pair{grid-template-columns:1fr}article{position:static}.stage{height:300px}}
+@media(max-width:670px){main{display:flex;flex-direction:column}article{order:-1;width:100%}.stage{height:220px}}
+#editor{position:relative;touch-action:none;user-select:none;cursor:crosshair;background:white}
+#raw{width:100%;height:100%}
+#box{position:absolute;cursor:move;outline:2px solid #ffc57f;box-shadow:0 0 0 2000px #061011aa;background:linear-gradient(90deg,transparent 33%,#ffffff80 33%,#ffffff80 calc(33% + 1px),transparent calc(33% + 1px),transparent 66%,#ffffff80 66%,#ffffff80 calc(66% + 1px),transparent calc(66% + 1px))}
+#box i{position:absolute;width:29px;height:29px;transform:translate(-50%,-50%);display:grid;place-items:center}
+#box i:after{content:"";background:#ffc57f;border:2px solid #19292b;width:10px;height:10px;border-radius:4px}
+#mount{overflow:hidden}
+#editor:focus-visible{outline:3px solid #91e7d4}
+
+[inert]{opacity:.62}
+.pick{position:relative;display:inline-grid;place-items:center;overflow:hidden;background:#ffc57f;color:#1b232b;min-height:48px;border-radius:10px;font-weight:700;padding:0 20px}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.pick:focus-within{outline:3px solid #ffb769}
+nav{display:none}#nameTag,#status,#job,#transfer,#boot{overflow-wrap:anywhere;max-width:100%}
+#boot{padding:0 4vw;color:#ffc57f}
+#saveAgain,nav a{color:#ffb769;padding:12px 5px}
+@media(max-width:760px){
+main{display:flex;flex-direction:column;margin:10px auto}
+article{order:-1;width:100%;position:static}
+aside,section{width:100%;min-width:0;padding:12px}
+header{gap:8px}header b{font-size:20px}.pick{width:100%}
+nav{display:flex;justify-content:space-evenly;position:sticky;top:0;background:#11161c;z-index:4}
+nav a{text-decoration:none;font-size:14px}
+section,aside{scroll-margin-top:54px}
+button,select,input{min-height:44px;font-size:16px!important}input[type=checkbox]{min-height:0}
+.stage{height:clamp(230px,38svh,420px)}
+#box i{width:36px;height:36px}
+#box i:after{width:13px;height:13px}
+#mode,#material{width:100%}
+.row label{min-width:0}
+}
+.adjust{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:0 8px;align-items:center}
+.adjust input[type=number]{color:#ffc57f;text-align:right;font-variant-numeric:tabular-nums}
+.adjust input:invalid{border-color:salmon}
+.adjust input[type=range]{grid-column:1/-1}
+#cutBox{width:240px;max-width:100%}
+.reverse{border:1px solid #ba945d;padding:9px;border-radius:8px;cursor:pointer}
+.reverse:has(:checked){color:#1b232b;background:#ffc57f}
+#swatch{width:48px;height:26px;border-radius:6px;border:1px solid #859895}
+#surfaceTools{width:100%;border-top:1px solid #364344;padding-top:10px}
+#surfaceTools label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#surfaceTools input[type=range]{width:120px}
+#colors{margin:10px 0}
+#saveAgain{overflow-wrap:anywhere}
+#words{display:block;width:100%;font:inherit;color:inherit;background:#11161c;border:1px solid #607470;padding:9px;border-radius:7px}
+#stack,#layerPanel select{width:100%;margin:6px 0}
+#layerPanel .row{margin:8px 0}
+#layerPanel .pair{margin-top:10px}
+#result{cursor:crosshair}
+#result.moving{touch-action:none;cursor:move}
+@media(max-width:760px){nav a{font-size:12px;padding-inline:2px}#layersHeading{scroll-margin-top:54px}#words{font-size:16px}}
+.patternGuide{width:100%;font-size:14px;line-height:1.5;color:#d5e4df}
+.patternGuide summary{color:#ffc57f;cursor:pointer}
+.patternGuide dl{max-height:34vh;overflow:auto;margin:6px 0;background:#11161c;padding:0 14px 12px;border-radius:8px}
+.patternGuide dt{margin-top:10px;color:#ffb769;font-weight:bold}
+.patternGuide dd{margin:0}
+summary{cursor:pointer;color:#ffc57f}
+details{margin:12px 0}
+#mask{position:absolute;inset:0;width:100%;height:100%;opacity:.52;pointer-events:none}
+#cutout{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#editor.preview-white #cutout{background:white}
+#editor.preview-black #cutout{background:black}
+#editor.preview-transparent #cutout{background:repeating-conic-gradient(#ddd 0 25%,#aaa 0 50%) 0/20px 20px}
+#editor.preview-white #mask,#editor.preview-black #mask,#editor.preview-transparent #mask{opacity:0}
+#backgroundTools{width:100%}#backgroundStatus:empty{display:none}#backgroundStatus{margin:0;color:#9bdbc8}
+#tools{margin-top:12px}
+#stage{position:relative}
+#lens{position:fixed;z-index:10;pointer-events:none;border:3px solid #ffc57f;border-radius:50%;box-shadow:0 4px 24px #0009}
+#proof.expanded{position:fixed;inset:0;z-index:99;overflow:auto;background:#111c1c}
+#proof.expanded .stage{height:calc(100vh - 220px)}
+#hist{width:100%;background:#11161c;border-radius:6px}
+#grid{max-height:180px}
+#lmsg{display:block;color:#ffc57f}
+#split{accent-color:#ffc57f}
+#viewer{gap:6px}
+#viewer button,#viewer select{padding:6px}
+@media(min-width:1250px){.workspace{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+#tools select{max-width:100%;margin:6px 0}
+#editor:has(#mask){isolation:isolate}
+#stage:has(#result){touch-action:pan-y}
+#clip{line-height:1.5}
+#brand{max-width:100%;object-fit:contain}
+header{background:#13191f}
+.primary,.pick{background:#ffab36}
+input[type=range],#split{accent-color:#ff873e}
+#compareBar{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;margin:0 0 10px}
+#split{min-width:0;cursor:ew-resize}
+#divider{pointer-events:none;position:absolute;transform:translateX(-50%);width:2px;background:white;box-shadow:0 0 3px #000b;display:grid;place-items:center}
+#divider b{position:absolute;display:grid;place-items:center;width:36px;height:36px;border:2px solid white;border-radius:50%;background:#ff782c;color:#171a1c;box-shadow:0 2px 8px #0007;font:700 23px/1 system-ui;letter-spacing:0}
+#result.comparing:not(.moving){cursor:ew-resize;touch-action:none}
+#refresh{color:#ffab36;display:block}
+#proof p{margin:6px 0 0}
+#stage{margin:10px 0}
+@media(min-width:861px){
+ main{grid-template-columns:clamp(240px,22vw,320px) minmax(260px,1fr) minmax(0,1.55fr);gap:14px;align-items:start}
+ .workspace{display:block}
+ #export{margin-top:14px}
+ #mount{height:clamp(200px,34vh,480px)}
+ #proof:not(.expanded){position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto;align-self:start}
+ #proof:not(.expanded) #stage{height:clamp(155px,calc(100dvh - 315px),68dvh)}
+ #result:not(.zoom){width:100%;height:100%}
+ #proof.expanded #stage{height:calc(100dvh - 245px)}
+ #proof.expanded{width:100%;height:100%}
+ #settings,article,#proof{min-width:0}
+ #frame,#export{overflow-wrap:anywhere}
+ #tools select{width:100%}
+}
+@media(min-width:861px) and (max-width:1120px){
+ main{gap:8px;width:98%;grid-template-columns:236px minmax(245px,1fr) minmax(0,1.4fr)}
+ section,aside{padding:11px}
+ #viewer{font-size:13px}
+}
+@media(max-width:860px){.workspace{display:flex;flex-direction:column}#proof{order:-1}}
+#advisor{background:#202933;border:1px solid #785033;border-radius:12px;padding:14px;margin-top:12px}
+#advisor h2{margin-bottom:6px}
+#advisor select{display:block;width:100%;margin:5px 0 8px}
+#advisor label{font-size:13px}
+#advisor strong,#advisor small,#keepNote,#bassNote{display:block;margin-top:6px}
+#advisor details{margin:8px 0 0}
+#recWhy{line-height:1.45}
+#advisor table{width:100%;font-size:13px;text-align:right;border-collapse:collapse}
+#advisor td,#advisor th{padding:5px 2px;border-bottom:1px solid #354452;overflow-wrap:anywhere}
+#advisor tr>:first-child{text-align:left}
+#advisor .change td:last-child{color:#ffba71;font-weight:bold}
+#applyAdvice{margin:12px 0 2px;width:100%}
+#shadowCurve,#hist{margin-top:16px}
+#densityReadout{display:block;color:#ffb769;font-weight:600;margin-bottom:6px}
+#proofBar{margin-bottom:10px}
+#proofBar button,#frame button,#frame select{padding:6px 10px}
+#full{margin-left:auto}
+#proof #mount{height:clamp(175px,calc(100dvh - 398px),62dvh);margin:8px 0}
+#proof.expanded #mount{height:clamp(185px,calc(100dvh - 378px),80dvh)}
+#proof #tools select{width:auto;margin:0}
+#tools,#toolHelp{margin:0}
+#toolHelp:empty{display:none}
+#frame .row{gap:8px}
+#frame small{font-size:12px}
+#crops{gap:4px 16px;margin:7px 0 10px}
+#crops label{display:grid;grid-template-columns:1fr minmax(52px,75px);align-items:center;font-size:13px}
+#crops input[type=range]{grid-column:1/-1;margin:4px 0;min-width:0}
+#crops input[type=number]{margin:0;padding:4px 6px}
+#cropSummary{justify-content:space-between;font-size:13px}
+#cropSize[role=alert]{color:#ff9476}
+#proof.expanded #stage{height:calc(100dvh - 280px)}
+#box::before{content:"";pointer-events:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+#box.round::before{width:var(--cw);height:var(--ch);outline:2px dashed white;background:#ffffff09}
+#frame:has(#trimPanel[hidden]) #mount{height:clamp(180px,calc(100dvh - 290px),70dvh)}
+#proofBar{position:sticky;top:0;background:#1b232b;z-index:2}
+@media(max-width:500px){#proofBar button,#frame button{padding:5px;font-size:13px}#crops{gap:4px 8px}}
+
+header{padding:9px 2%}header .pick{min-height:39px}#nameTag{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;flex:1}
+#steps{display:flex;gap:6px;padding:8px 2%;background:#13191f;border-bottom:1px solid #34404b}
+#steps button{flex:1;background:transparent;color:#bdccd2;font-weight:600;border:1px solid transparent;padding:7px 4px}
+#steps span{display:inline-grid;place-items:center;width:24px;height:24px;background:#303d49;color:inherit;border-radius:50%;margin-right:8px;font-size:13px}
+#steps button:hover{background:#24303b}
+#steps [aria-current]{background:#35291e;color:#ffbb6c;border-color:#966335}
+#steps [aria-current] span{background:#ffab36;color:#171b20}
+#steps #all{flex:0 0 auto;padding-inline:14px;font-weight:400;font-size:13px}
+#settings{padding:0;overflow:hidden;display:flex;flex-direction:column}
+#pages{padding:18px;flex:1;overflow:auto;scrollbar-color:#53636f transparent}
+#pages>section{padding:0;border:none;margin:0}
+#fitOptions{margin-top:10px}#fitOptions>label,#fitOptions>small{display:block}#fitOptions>label select{margin-top:4px}#fitOptions #pad{margin:7px 0 10px}
+#setup>.row{gap:5px;font-size:14px}#setup>.row button{padding:7px}
+#pages.all>section+section{border-top:1px solid #45505b;padding-top:20px;margin-top:22px}
+#pager{padding:12px;display:flex;gap:8px;border-top:1px solid #34404b;background:#172028}
+#next{flex:1}
+#layersHeading,#manual>summary{margin-bottom:12px}
+#finish>label{display:block;margin-bottom:8px}
+#finish #surfaceTools{margin-top:12px}
+#advisor{margin:0 0 16px}
+#proof{padding:12px 16px}
+#viewTitle{margin:0 auto 0 0}
+#proofBar{gap:6px}
+#viewer{font-size:13px;gap:12px}
+#viewer select{padding:3px}
+#processed footer{margin:5px 0;gap:4px 10px}
+#export #png{width:100%}
+#export #transfer{color:#ffbc68;margin-bottom:10px}
+@media(min-width:861px){
+ body{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+ main{height:100%;align-items:stretch;grid-template-columns:clamp(348px,30vw,436px) minmax(0,1fr);padding:12px 0;margin:0 auto}
+ #settings,#proof:not(.expanded){min-height:0;align-self:stretch;position:relative;top:0;max-height:none}
+ #proof:not(.expanded) #stage{height:max(155px,calc(100dvh - 355px))}
+ #proof:not(.expanded) #mount{height:max(165px,calc(100dvh - 495px))}
+}
+@media(max-width:860px){
+ #steps{gap:1px;z-index:5}
+ #steps button,#steps #all{font-size:12px;padding:4px 1px}
+ #steps span{display:grid;margin:0 auto 3px}
+ #settings{scroll-margin-top:80px}
+ #pages{flex:auto;padding:12px}
+ #proof{scroll-margin-top:80px;padding:10px}
+ #proofBar{top:65px}
+ #proof.expanded #proofBar{top:0}
+ #proof:not(.expanded) #stage{height:32dvh}
+}
+
+#advisor h2{font-size:15px;letter-spacing:1px}
+#advisor details{margin:10px 0}
+#recList:not(.allValues) tr:not(.change){display:none}
+#showValues{margin-top:8px;font-size:13px;background:transparent;color:#ffc57f}
+#manual{scroll-margin-top:10px}
+#cropControls{background:#1b232b;border:1px solid #34404b;padding:16px;border-radius:16px;overflow:auto}
+#physicalCrop{background:#14202a;border:1px solid #455361;border-radius:10px;padding:12px;margin:6px 0 12px}
+#physicalCrop h3{font-size:15px;margin:0 0 8px;color:#ffbf80}
+#physicalCrop label{display:block}#cropUnit{width:100%;margin:3px 0 7px}
+#physicalCrop .row{margin-top:8px}#physicalCropHelp{display:block;margin-top:8px;line-height:1.4}
+#cropSummary{margin:14px 0}
+#cropControls #tools select{width:100%}
+#cropControls #crops{grid-template-columns:1fr;gap:8px}
+#cropControls #trimPanel small{display:block;margin-top:12px}
+@media(min-width:861px){
+ main:has(.cropping:not(.expanded)) #settings{visibility:hidden;grid-area:1/1}
+ #proof.cropping:not(.expanded){
+  grid-area:1/1/2/-1;display:grid;grid-template-columns:subgrid;grid-template-rows:auto minmax(0,1fr);
+  padding:0;border:none;background:transparent;overflow:visible
+ }
+ .cropping:not(.expanded) #frame{display:contents}
+ .cropping:not(.expanded) #cropControls{grid-area:1/1/3/2}
+ .cropping:not(.expanded) #proofBar{grid-area:1/2;padding:12px 16px;border-radius:16px 16px 0 0;margin:0}
+ #proof.cropping:not(.expanded) #mount{grid-area:2/2;height:auto;min-height:0;margin:0;border:1px solid #34404b;border-radius:0 0 16px 16px}
+ #proof.cropping.expanded #frame{display:grid;grid-template-columns:clamp(280px,24vw,360px) minmax(0,1fr);gap:12px;height:calc(100dvh - 90px)}
+ #proof.cropping.expanded #mount{height:100%;margin:0}
+}
+@media(max-width:860px){
+ #manual{scroll-margin-top:85px}
+ #steps button{min-width:0;overflow-wrap:anywhere}
+ #steps [data-step="3"]{flex:1.65}
+ #proof.cropping #frame{display:flex;flex-direction:column}
+ #proof.cropping #mount{order:-1;height:49dvh}
+ #cropControls{padding:10px}
+}
+#scan{width:min(900px,96vw);max-height:95dvh;overflow:auto;background:#1b232b;color:#ebf0e9;border:1px solid #586571;border-radius:14px}
+#scan::backdrop{background:#030912cf}
+#scanImage{max-height:51dvh;max-width:100%;width:auto;height:auto;touch-action:none;cursor:crosshair;margin:auto}
+#scanFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:13px}
+#scanFields input{width:100%;padding:5px}
+#scanNote{min-height:3em}
+#scanNote,#stripMsg{color:#ffcb90;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ffb773;outline-offset:2px}#projectStatus{max-width:min(100%,320px);overflow-wrap:anywhere}
+#projectStatus:empty{display:none}
+@media(min-width:861px){
+ #proof:not(.expanded):not(.cropping){display:flex;flex-direction:column;overflow:auto}
+ #proof:not(.expanded):not(.cropping) #proofBar{flex:none}
+ #proof:not(.expanded):not(.cropping) #processed{display:flex;flex:1 1 0;min-height:0;flex-direction:column}
+ #proof:not(.expanded):not(.cropping) #processed>:not(#stage){flex:none}
+ #proof:not(.expanded):not(.cropping) #stage{height:auto;min-height:0;flex:1 1 0}
+}
+#machineDpiState{display:block;overflow-wrap:anywhere;color:#ffcb90}
+</style>
+<header><img id=brand alt="EmberPixel" width="200" height="34" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OTAgMTAwIiB3aWR0aD0iNTkwIiBoZWlnaHQ9IjEwMCI+PHRpdGxlPkVtYmVyUGl4ZWw8L3RpdGxlPjxwYXRoIGZpbGw9IiNGRjYyMkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQyIDk2QzIxIDk0IDkgODEgOSA2NEM5IDQyIDM3IDMzIDM2IDVRNTcgMTYgNjEgMzZMMjkgNzNMNDYgNjRWODNINjBWOTFRNTEgOTYgNDIgOTZaIi8+PHBhdGggZmlsbD0iI0ZGQUIzNiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTMgNjBMOTQgMjNMNzEgNjBaIE01MiA2NUg2NVY3OEg1MlogTTcxIDY2SDgyVjc3SDcxWiBNNjYgODNINzVWOTJINjZaIE02NyAxNkg3N1YyNkg2N1ogTTgzIDZIOTBWMTNIODNaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0IDE5KSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+PHBhdGggZmlsbD0iI0ZGRjdFQiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAwSDQ0VjEySDE0VjI2SDQxVjM4SDE0VjUySDQ1VjY0SDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDApIj48cGF0aCBmaWxsPSIjRkZGN0VCIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDEzVjIyUTE4IDE1IDI4IDE1UTM4IDE1IDQyIDIzUTQ4IDE1IDU5IDE1UTc3IDE1IDc3IDM1VjY0SDYzVjM3UTYzIDI2IDU0IDI2UTQ1IDI2IDQ1IDM4VjY0SDMyVjM3UTMyIDI2IDIzIDI2UTE0IDI2IDE0IDM4VjY0SDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNyAwKSI+PHBhdGggZmlsbD0iI0ZGRjdFQiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAtM0gxNFYyMlExOSAxNSAyOSAxNUM1OCAxNSA1OCA2NSAyOSA2NVExOSA2NSAxMyA1OFY2NEgwWk0xMyA0MEMxMyA1OCAzNyA1OCAzNyA0MEMzNyAyMiAxMyAyMiAxMyA0MFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkyIDApIj48cGF0aCBmaWxsPSIjRkZGN0VCIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMyA0NEMxNCA1NiAzMCA1OCAzNSA1MEw0NyA1NEMzNyA3MyAwIDY4IDAgNDBDMCA2IDUxIDYgNDggNDRaTTEzIDM1SDM1QzMzIDIyIDE1IDIyIDEzIDM1WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDYgMCkiPjxwYXRoIGZpbGw9IiNGRkY3RUIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMTZIMTNWMjVRMTggMTQgMzEgMTVWMjlRMTQgMjcgMTQgNDRWNjRIMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgzIDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDBIMjZDNTkgMCA1OSA0NCAyNiA0NEgxNFY2NEgwWk0xNCAxMlYzMkgyNUM0MCAzMiA0MCAxMiAyNSAxMloiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM5IDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDE0VjY0SDBaTTAgLTNIMTRWMTBIMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU4IDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDE2TDI1IDMwTDM0IDE2SDUwTDMzIDM5TDUxIDY0SDM1TDI1IDQ5TDE1IDY0SC0xTDE3IDM5WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTAgMCkiPjxwYXRoIGZpbGw9IiNGRjYyMkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEzIDQ0QzE0IDU2IDMwIDU4IDM1IDUwTDQ3IDU0QzM3IDczIDAgNjggMCA0MEMwIDYgNTEgNiA0OCA0NFpNMTMgMzVIMzVDMzMgMjIgMTUgMjIgMTMgMzVaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2NCAwKSI+PHBhdGggZmlsbD0iI0ZGNjIyRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAtM0gxNFY2NEgwWiIvPjwvZz48L2c+PC9zdmc+"><small>2.33.2 · LOCAL PROCESSING · ALPHA</small><label class=pick>Open image<input type=file id=file accept="image/*,.tif,.tiff" aria-label="Open image"></label>
+<button id=openStudio>Profiles & tools</button><button id=saveProject>Save project</button><label class=pick>Open project<input type=file id=loadProject accept=".json,.emberpixel" aria-label="Open EmberPixel project"></label><small id=projectStatus role=status aria-live=polite></small><button id=undo title="Ctrl+Z">Undo</button><button id=redo title="Ctrl+Y">Redo</button><small id=nameTag>Sample landscape · drop an image here</small><strong role=status id=status></strong><div id=welcome hidden>New to EmberPixel? Start with the sample landscape. <button id=tour>Take the tour</button> <button id=dismiss>Skip</button></div></header><dialog id=studio aria-label="EmberPixel tools">
+<style>
+#studio{background:#141e28;color:#f5f2ea;border:1px solid #53616b;border-radius:15px;width:min(610px,94vw);max-height:88vh;overflow:auto;padding:18px;box-sizing:border-box}
+#studio::backdrop{background:#050c14bb}#studio nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}#studio [aria-pressed=true]{color:#ffbc74;border-color:#ff984a}
+#studio label{display:block;margin:8px 0}#studio input:not([type=checkbox]),#studio textarea,#studio select{display:block;width:100%;box-sizing:border-box;background:#0c151e;color:inherit;border:1px solid #50606a;padding:8px;border-radius:6px;font:inherit}
+#studio textarea{min-height:80px}#studio p,#studio small{line-height:1.5}#studio h2{color:#ffbd7c;margin:10px 0}#studio button{margin:3px 0}#studio [hidden],#welcome[hidden]{display:none!important}#studioMsg{color:#ffc078;white-space:pre-wrap}#welcome{padding:9px;background:#21303b;color:white}#runs article{border-top:1px solid #54606b;padding:10px 0}#runs strong{display:block}
+</style>
+<nav><button data-tool=learn>Guide</button><button data-tool=profiles>Profiles</button><button data-tool=compare>Compare DPI</button><button data-tool=feedback>Feedback</button><button id=closeStudio>Close</button></nav>
+<div id=learn><h2 id=lesson></h2><p id=lessonText></p><button id=prevLesson>Back</button> <button class=primary id=nextLesson>Next</button> <button id=skipLesson>Skip tour</button>
+<p>The starting landscape is your practice image. Try 100 mm wide at 254 DPI. Export a PNG and check for 1,000 pixels across.</p>
+<details><summary>Choosing a workflow</summary><p>Try Soft tones for portraits, Fine detail for wildlife, or Logo / line art for solid shapes. Select the style in Material & style, then review the changes in Recommendations. Check raw dots before export.</p></details>
+<details><summary>M-Laser and LightBurn troubleshooting</summary><p>Wrong size? Check the imported width and height against Export. Use the reported mm/dot for line spacing. For a pre-dithered PNG use Bitmap Algorithm None in PIC Convert or pass-through in LightBurn when available. Avoid applying a second dither. If tones look reversed, check inversion in both apps. For a broken SVG try PNG. For a stalled preview reduce output dimensions or DPI and check the status.</p></details></div>
+<div id=profiles hidden><h2>Laser and material profiles</h2><small id=storageNote></small><details id=machineDpiPanel><summary>Machine DPI defaults</summary>
+<p>Set a verified native engraving DPI for each machine and laser head. The active preset becomes the default on the next launch; you may override DPI in any individual project. No material tonal curve is saved here.</p>
+<label>Saved machine / laser<select id=machineDpiList aria-label="Saved machine DPI presets"></select></label>
+<div class=row><button id=machineDpiActivate>Use selected &amp; set startup default</button><button id=machineDpiRemove>Remove selected</button><button id=machineDpiOff>Disable startup default</button></div>
+<p id=machineDpiNote role=status aria-live=polite></p>
+<label>Machine make / model<input id=machineDpiMachine maxlength=100 placeholder="e.g. Gweike MCore"></label>
+<label>Laser head<select id=machineDpiLaser><option value=CO2>CO₂</option><option value=Fiber>Fiber</option><option value=Diode>Diode</option><option value=Other>Other</option></select></label>
+<label>Rated power (W)<input id=machineDpiWatts maxlength=40 placeholder="e.g. 80 or 400"></label>
+<label>Optics / lens (optional)<input id=machineDpiOptics maxlength=100 placeholder="Distinguish different lenses or optics"></label>
+<label>Verified native DPI<input id=machineDpiValue type=number min=61 max=2540 step=1></label>
+<label><input id=machineDpiConfirm type=checkbox> I verified this DPI on this machine / head with a native engraving test. Combined screening alone is not verification.</label>
+<button id=machineDpiSave class=primary disabled>Store verified DPI as startup default</button>
+<div class=row><button id=machineDpiBackup>Export machine defaults JSON</button></div><label>Import machine defaults JSON<input id=machineDpiImport type=file accept=".json"></label>
+<small>Optical resolution is a useful machine baseline; contrast, heat effects, surface and tonal response still vary by material. Recalibrate after significant optics, focus or hardware changes.</small>
+</details><label>Saved profiles<select id=profileList></select></label>
+<button id=restoreProfile>Load selected</button> <button id=deleteProfile>Delete selected</button>
+<div id=metadata></div><label>Focus / passes / other fixed settings<input id=setupFocus maxlength=1200 placeholder="Record verified focus, passes, air assist, etc."></label><p id=setupStatus role=status></p><p id=profileSummary></p>
+<button class=primary id=saveProfile>Save current settings</button> <button id=backupProfiles>Export profiles</button>
+<label>Import profile backup<input type=file id=importProfiles accept=".json"></label><details><summary>Share setup with EmberMaterial</summary><button id=sharedExport>Export shared material setup</button><label>Import shared setup or EmberMaterial winning profile<input type=file id=sharedImport accept=".json"></label></details>
+<small>Profiles store settings and measured curves only. Machine parameters are for reference. Export a backup before changing browser, file location or app version.</small></div>
+<div id=compare hidden><h2>Multi-row DPI test</h2><label>Test target<select id=rangeDesign><option value=enhanced>Enhanced · tone, detail, dot and edge targets</option><option value=standard>Standard · 2.22 tone-only strips</option></select></label>
+<label>DPI values<select id=rangeMode><option value=even>Evenly spaced range</option><option value=custom>Custom DPI list — any row order</option></select></label>
+<label id=rangeCustomWrap hidden>Enter DPI values, top to bottom<textarea id=rangeCustom rows=2 maxlength=150 placeholder="150, 175, 225, 300, 400, 525"></textarea><small>2–20 distinct whole values, 61–2540 DPI. Commas, spaces or newlines.</small></label>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px" id=rangeFields>
+<label>Minimum DPI<input type=number min=61 max=2540 id=rMin value=150></label>
+<label>Maximum DPI<input type=number min=61 max=2540 id=rMax value=400></label>
+<label>Rows<input type=number min=2 max=20 id=rCount value=6></label></div>
+<p id=rangeInfo role=status></p><canvas id=rangePreview style="width:100%"></canvas>
+<label>Combined PNG engraving DPI (optional; blank uses highest test DPI)<input type=number min=61 max=2540 id=rangeCarrier placeholder="Automatic"></label><p id=carrierInfo role=status></p>
+<div class=row><button class=primary id=rangeCombined>Download combined test PNG</button><button id=rangeZip>Download native DPI rows ZIP</button></div>
+<p id=designExplanation></p><p><strong>Combined PNG:</strong> engrave the entire sheet at the displayed scan DPI and exact physical size, without additional dithering or resampling. Rows simulate different dot grids on the same machine grid; they screen candidates, not true separate laser DPI settings. For native tests, import each ZIP row at its listed dimensions, follow each row's exact position and dimensions in layout.csv, and assign its own DPI/interval. The ZIP includes layout CSV and range settings.</p>
+<label>Restore range from ZIP’s extracted JSON (optional)<input id=rangeConfig type=file accept=".json"></label>
+<p><strong>Maximum test area: 100 mm wide × 150 mm high.</strong> Use the exact import dimensions below and verify them in your laser software before engraving.</p><label>Scanned sheet type<select id=rangeScanType><option value=combined>Combined PNG · screening</option><option value=native>Native DPI rows · actual tests</option></select></label>
+<label>Scan layout<select id=rangeLegacySize><option value=whole>2.31+ whole-mm layout</option><option value=fitted>2.30 fitted layout</option><option value=legacy>2.29 or earlier full-size layout</option></select></label><label>Load one photo or scan of the engraved set<input id=rangePhoto type=file accept="image/*,.tif,.tiff"></label>
+<div id=rangeReview hidden><p>Use an evenly lit overhead photo. Enhanced sheets created by this version have coded DPI labels, so the app attempts to recognize the row count and values. Verify every visible row label and sampling dot. Older or unreadable sheets: enter exact row values and align the full sheet manually.</p>
+<canvas id=rangeScan style="width:100%;touch-action:none;cursor:crosshair"></canvas>
+<div class=row><button id=rangeLabels>Read coded DPI labels</button><button id=rangeAuto>Auto-register markers</button><button id=rangeCorners>Four-corner correction</button><button id=rangeReset>Use original photo</button> <button id=rangeRead class=primary>Analyze rows</button></div><p id=rangeLabelStatus role=status aria-live=polite></p><small id=rangeConfidence role=status></small></div>
+<p id=rangeStatus role=status style="color:#ffbd7c"></p><section id=combinedResults hidden aria-label="Combined sheet results"><h2>Combined sheet screening</h2><strong id=combinedBest></strong><div id=combinedRanks></div><button id=combinedUse>Set candidate DPI for native retest</button><p>Results consider tone, contrast and, on enhanced targets, sampled detail. Confirm the winner on a native strip before using a calibration curve.</p></section>
+<h2>Individual tests</h2><p>Use the same setup for each strip. Download a separate 88 × 10 mm strip at each DPI. Load each photo in Basswood calibration with its actual test DPI. Accepted scans appear here for this session.</p>
+<label>Next test DPI<input type=number min=61 max=2540 id=trial></label>
+<button id=trialStrip>Download tonal strip</button> <button id=lines>Download line target</button> <button id=goScan>Open calibration</button>
+<p>Engrave each matching 24 × 12 mm line target separately at its native grid. Inspect the three groups from left to right (1, 2 and 3 dots). Record the finest group where both directions remain distinct.</p>
+<strong id=bestTrial></strong><div id=runs></div><button id=clearTrials>Clear comparisons</button>
+<small>Ranking considers tonal separation, absolute contrast and average tone error; enhanced targets add detail estimates. Optional manual line ratings take priority when all rows are rated. Lighting, grain and focus can change the result. Repeat each promising test.</small></div>
+<div id=feedback hidden><h2>Beta feedback</h2><label>Category<select id=category><option>Bug</option><option>Suggestion</option><option>Engraving result</option></select></label><label>Laser and material<input id=rig></label><label>Steps to reproduce<textarea id=repro></textarea></label><label>Expected and actual results<textarea id=observed></textarea></label><label><input type=checkbox id=diagnostics> Include browser, OS and current processing settings</label>
+<button id=previewReport>Preview report</button><textarea readonly id=reportText aria-label="Report preview"></textarea><button id=downloadReport>Download report</button><p>Review the text, then share it with your beta contact. Attach a screenshot separately if desired. Nothing is sent automatically.</p></div>
+<p id=studioMsg role=status></p></dialog>
+
+<p id=boot>Open this page in a full browser with JavaScript enabled. File previews may block image selection.</p>
+
+<nav id=steps aria-label="Project steps">
+<button data-step="1" aria-current=step><span>1</span>Image &amp; size</button>
+<button data-step="2"><span>2</span>Material &amp; style</button>
+<button data-step="3"><span>3</span>Recommendations</button>
+<button data-step="4"><span>4</span>Export</button>
+<button data-step="0" id=all>All controls</button>
+</nav>
+<dialog id=scan aria-labelledby=scanHeading>
+<h2 id=scanHeading>Check the basswood strip</h2>
+<strong id=scanFound></strong>
+<p>Drag from one corner to the opposite corner to redraw the box, or adjust the pixel positions below. Include the blank patch on the left and the solid patch on the right.</p>
+<canvas id=scanImage></canvas>
+<div id=scanFields><label>Left<input type=number min=0 id=scanLeft></label><label>Top<input type=number min=0 id=scanTop></label><label>Right<input type=number min=0 id=scanRight></label><label>Bottom<input type=number min=0 id=scanBottom></label></div>
+<label><input type=checkbox id=balance checked> Compensate using bare wood above and below</label>
+<p id=scanNote role=status></p>
+<div class=row><button id=useBand class=primary>Use this strip</button><button id=cancelBand>Cancel</button></div>
+</dialog>
+<main><aside id=settings>
+<div id=pages>
+<section id=setup>
+<h2>Frame your image</h2>
+<p>Open an image above or try the sample. Choose Crop in the preview to trim or mask it.</p>
+<div class=row><button id=openBackground class=primary>Remove background</button></div>
+<small>Erase unwanted areas before engraving. The original photo is preserved.</small>
+<div class=row><button id=epRotate>↻ 90°</button><button id=epFlipX>Flip X</button><button id=epFlipY>Flip Y</button><button id=epResetFrame>Reset frame</button></div>
+<p><strong id=selection></strong><br><small id=original></small></p><hr>
+<h2>Output size & density</h2><select aria-label="Size unit" id=unit><option value="1">Millimeters</option><option value="25.4">Inches</option></select>
+<div class=pair><label>Width<input type=number id=w value=100 min=0 step=any></label><label>Height<input type=number id=h min=0 step=any></label></div>
+<label><input type=checkbox checked id=lock> Link output size to crop ratio</label><br><small>Uncheck to enter width and height independently; this may change proportions.</small>
+<div id=fitOptions><label for=canvasFit>Whole-mm sizing<select id=canvasFit aria-describedby=canvasFitHelp><option value=fill selected>Fill canvas - borderless (default)</option><option value=pad>Preserve image - white padding</option><option value=stretch>Stretch to fit - borderless</option></select></label>
+<small id=canvasFitHelp>Fill canvas crops a small amount from the center-aligned artwork instead of adding a white border. Review the preview before exporting.</small><p id=pad role=status></p></div>
+
+
+<div class=pair><label>DPI<input type=number id=dpi value=254 min=1 step=any></label><label>mm / dot<input type=number id=spacing min=0 step=any value=0.1></label></div><p id=pitch></p><small id=machineDpiState role=status></small><div class=row><button id=openMachineDpi>Machine DPI defaults</button></div><small>Spacing sets the dot grid. Tone and pattern determine how much of it is marked.</small><p><label><input type=checkbox id=whole checked disabled> M-Laser · whole-mm export (always on)</label><br><small>Export sizes are rounded up to whole millimeters; DPI is unchanged.</small></p>
+<details id=layers><summary id=layersHeading>Text &amp; image layers</summary>
+<div class=row><button id=addText>+ Text</button><label class=pick>+ Image<input id=addPic type=file accept="image/*,.tif,.tiff" aria-label="Add image layer"></label></div>
+<small>Open your base photo first. Opening another base clears layers. Layers share the photo's tone, inversion and dither.</small>
+<p id=layerMsg role=status></p>
+<div id=layerPanel hidden>
+<label>Stack · top first<select id=stack></select></label>
+<div class=row><button id=raise>Up</button><button id=lower>Down</button><button id=remove>Remove</button></div>
+<label><input id=visible type=checkbox> Visible</label>
+<div id=lettering><label>Text arc ° (±300)<input type=number min=-300 max=300 id=arc></label><label>Text<input id=words maxlength=120></label>
+<div class=pair><label>Style<select id=font><option>sans-serif<option>serif<option>monospace</select></label>
+<label>Ink<select id=shade><option>black<option>white</select></label></div></div>
+<div class=pair><label>Center X %<input id=posX type=number min=0 max=100 step=.1></label><label>Center Y %<input id=posY type=number min=0 max=100 step=.1></label>
+<label>Width %<input id=sizeL type=number min=1 max=200 step=.1></label><label>Angle °<input id=turn type=number min=-360 max=360></label></div>
+<label>Opacity<input id=opacity type=range min=0 max=100></label>
+<label><input id=place type=checkbox> Drag selected layer on result</label>
+</div>
+
+</details></section>
+<section id=finish hidden>
+<h2>Material &amp; style</h2>
+<label>Surface <select id=material></select></label>
+<label>Artwork style<select id=artStyle>
+<option value=auto>Auto detect</option><option value=photo>Balanced photo</option><option value=detail>Fine detail / wildlife</option><option value=soft>Soft tones / portrait</option><option value=graphic>Illustration</option><option value=line>Logo / line art</option>
+</select></label>
+<label>Pattern <select id=mode aria-describedby=tipA><option>Floyd–Steinberg<option>Atkinson<option>Jarvis–Judice–Ninke<option>Stucki<option>Bayer 4×4<option>Threshold<option>Grayscale<option>Burkes<option>Sierra<option>Sierra Lite<option>Blue Noise<option>Adaptive</select></label>
+<div id=cutBox hidden></div>
+<label><input type=checkbox id=preservePattern> Keep selected pattern</label>
+<div class=patternGuide><div id=tipA aria-live=polite></div>
+<details><summary>Compare all patterns</summary><dl id=guide tabindex=0><dt>Floyd–Steinberg</dt><dd>Start here for detailed photos. Fine dots keep edges clear, though smooth skies can show streaks.</dd>
+<dt>Atkinson</dt><dd>Try bold portraits and illustrations. Strong contrast can simplify pale highlights and deep shadows.</dd>
+<dt>Jarvis–Judice–Ninke</dt><dd>Try portraits with soft skin tones. Broad diffusion smooths gradients and can soften fine hair.</dd>
+<dt>Stucki</dt><dd>Try wildlife photos. It balances smooth shading with the fine texture of fur and feathers.</dd>
+<dt>Bayer 4×4</dt><dd>Use for retro graphics and geometric shading. A repeating grid can show through faces and skies.</dd>
+<dt>Threshold</dt><dd>Use for logos, lettering and line art. Adjust the cutoff to turn each pixel solid black or white.</dd>
+<dt>Grayscale</dt><dd>Choose this when another program will dither the image. Gray tones stay intact without a dot pattern.</dd>
+<dt>Burkes</dt><dd>Try architecture and textured landscapes. It keeps edges distinct but may show grain in flat areas.</dd>
+<dt>Sierra</dt><dd>Try skies, mist and soft shadows. It spreads dots over several rows for gradual changes in tone.</dd>
+<dt>Sierra Lite</dt><dd>Try small illustrations with sharp outlines. Its tight dot pattern can look grainy in smooth gradients.</dd>
+<dt>Blue Noise</dt><dd>Try skies and soft portraits. Scattered dots avoid directional streaks but can look sandy.</dd>
+<dt>Adaptive</dt><dd>Try fur against a smooth background. Edge-aware diffusion balances fine outlines with soft shading.</dd></dl></details></div>
+<label class=reverse><input id=invert type=checkbox> Invert image</label>
+<div style="width:100%"><strong id=polarity></strong> <small id=suggest></small></div>
+<div id=surfaceTools>
+<div class=row><i id=swatch aria-hidden=true></i><label><input type=checkbox id=rawCheck> Show raw dots</label>
+<label id=textureBox><input type=checkbox checked id=grain> Surface grain</label>
+<label>Dot spread <span id=spreadVal></span><input type=range id=spread value=0 min=0 max=100></label></div>
+<div class=row id=colors><label>Surface <input type=color id=paper value="#243038"></label><label>Mark <input type=color id=ink value="#efe6d0"></label></div>
+<small id=bassNote hidden>Basswood estimate · nearby dots blend into the grain. Check raw dots for the export.</small>
+<details id=calibrate hidden><summary>Basswood calibration · optional</summary>
+<strong id=profileState></strong>
+<p>Download an 88 × 10 mm Stucki strip with 11 steps from blank to solid. Keep its size and use Bitmap Algorithm None. Test DPI is independent of your image DPI.</p>
+<label for=testDpi>Test strip DPI</label>
+<input type=number id=testDpi min=61 max=2540 step=any placeholder="Current image DPI" aria-describedby=testDpiHelp>
+<small id=testDpiHelp>Enter the DPI actually used to engrave the strip before loading its photo. Leave blank to use image DPI.</small>
+<button id=epCompare>Compare DPI tests</button><button id=makeStrip>Download reference PNG</button>
+<p>Photograph the marked strip straight on in even light. Load the full photo or a tight crop. Keep the strip horizontal with the blank end on the left. Set Test strip DPI to the value used to engrave this strip before loading the photo.</p>
+<label class=pick>Load strip photo<input type=file accept="image/png,image/jpeg,image/webp,image/tiff,.tif,.tiff" id=stripPhoto></label>
+<button id=forgetStrip hidden>Remove profile</button>
+<p role=status id=stripMsg></p>
+<div id=dpiCalibration hidden>
+<strong id=dpiResult role=status></strong>
+<p id=dpiReason></p>
+<div class=row><button id=useTestDpi>Apply DPI to image</button><button id=nextStripDpi>Prepare next test strip</button></div>
+<small>Suggested comparison, not measured spot size. Keep material, focus and laser parameters consistent; compare detail and tonal separation on the actual material. Recalibrate at a different DPI before trusting the photo proof.</small>
+</div>
+<small>Save a profile under Profiles & tools to keep this curve. Apply in step 3 to change your image. A photo provides an approximation.</small>
+</details>
+<small id=spreadNote>Preview only · spread shows neighboring marks blending. It is an estimate, not a measured spot size.</small></div>
+</section>
+
+<section id=tune hidden>
+<section id=advisor>
+<div class=row style="justify-content:space-between"><h2 style="margin:0">Recommendations</h2><button id=toManual style="font-size:13px;padding:5px 8px">Sliders ↓</button></div>
+<strong id=recTitle role=status></strong><small id=recSummary></small>
+<div id=dpiAdvice hidden><strong id=dpiAdviceResult></strong><p id=dpiAdviceReason></p><button id=applyDpiAdvice>Apply DPI to image</button><small>Separate from tone suggestions. Retest at the suggested DPI; Undo restores your image DPI.</small></div>
+<div id=recDetails hidden>
+<button id=applyAdvice class=primary disabled>Apply suggestions</button>
+<small>Optional · Undo restores your settings.</small>
+<details><summary>Why these settings?</summary><p id=recWhy></p></details>
+<table><thead><tr><th>Setting</th><th>Now</th><th>Suggested</th></tr></thead><tbody id=recList></tbody></table>
+<button id=showValues aria-expanded=false aria-controls=recList>Show all settings</button>
+</div></section>
+
+<details open id=manual><summary>Fine adjustments</summary>
+<div id=retention></div>
+<small id=keepNote></small>
+<div id=shadowCurve></div>
+<small>Lift dense shadows before dithering. Midtones and highlights stay fixed.</small><canvas width=256 height=65 id=hist></canvas><p id=clip></p><div id=tones></div>
+<button id=epResetTone>Reset tone</button>
+</details><details id=presets><summary>Save or load a preset</summary>
+<p>Tone, pattern, inversion, DPI and finish. Your framing, size and layers stay in place.</p>
+<div class=row><button id=savePreset>Save JSON</button><label class=pick>Load JSON<input id=loadPreset type=file accept=".json"></label></div><small id=pmsg role=status></small></details>
+
+</section>
+<section id=export hidden><h2>Export image</h2>
+<strong id=finishSummary></strong>
+<div id=transfer></div>
+<label for=filename>Export filename</label>
+<input id=filename type=text maxlength=80 autocomplete=off spellcheck=false style="display:block;width:100%;font-size:16px;margin:6px 0" aria-describedby=nameHelp>
+<small id=nameHelp>Leave blank for size and DPI. Extensions are added automatically. SVG names end in _paths or _image.</small>
+<p id=namePreview style="overflow-wrap:anywhere;color:#ffc57f"></p><div class=row>
+<button class=primary id=png>PNG · M-Laser photos</button></div><details id=formats><summary>BMP &amp; SVG formats</summary><div class=row><button id=bmp>BMP · Windows 24-bit</button><button id=vector>SVG · filled paths</button><button id=svg>SVG · embedded PNG (other apps)</button></div>
+</details><button id=cancel hidden>Cancel export</button><p role=status id=job></p><a hidden id=saveAgain>Save last export</a><p id=hint></p><details id=tiles><summary>Slice into PNG tiles</summary>
+<div class=pair><label>Columns<input id=cols type=number min=1 max=16 value=2></label><label>Rows<input id=rows type=number min=1 max=16 value=2></label></div>
+<canvas id=grid></canvas><p id=tileInfo></p><button id=tile>Download tiles ZIP</button></details>
+
+<details><summary>PIC Convert &amp; M-Laser tips</summary><p id=advice></p>
+<small>Gweike support says the layer parameters determine engraving power. How converter Min/Max values scale is still unclear.</small><p>For M-Laser import PNG directly and check size and polarity. Embedded SVG may trigger a broken-file error. Use filled engraving for paths. Avoid a second dithering pass.</p></details><details><summary style="cursor:pointer;color:#ffc57f">M-Laser says “broken file”? Recover PNG from an EmberPixel SVG</summary>
+<p>Choose your previously saved embedded SVG. The original PNG downloads directly without resizing or dithering. Your current work stays open.</p>
+<input type=file accept=".svg" id=recover hidden><button id=epRecover>Recover PNG from SVG</button>
+<p id=report role=status></p></details>
+</section>
+
+</div>
+<div id=pager><button id=back disabled>← Back</button><button class=primary id=next>Next · Material &amp; style →</button></div>
+</aside>
+<section id=proof>
+<div class=row id=proofBar>
+<h2 id=viewTitle>Live proof</h2>
+<button id=startCrop class=primary aria-controls=frame aria-expanded=false>Crop</button>
+<button id=applyCrop class=primary hidden>Apply crop</button><button id=cancelCrop hidden>Cancel</button>
+<button id=full>Full screen</button>
+</div>
+<div id=frame hidden>
+<div id=cropControls><h2>Crop &amp; mask</h2>
+<div class=row id=cropOptions><div id=tools class=row><label>Tool <select id=tool><option>Crop rectangle<option>Freehand crop<option>Remove background<option>Erase<option>Restore</select></label>
+<button hidden id=clearMask>Restore all masked areas</button>
+<div id=backgroundTools hidden>
+<div class=row><button id=autoBackground>Auto erase edge color</button><button id=trimSubject>Crop to remaining subject</button></div>
+<label>Edge refinement <select id=bgRefine><option value=0>None</option><option value=1>Erase 1 extra preview pixel</option><option value=2>Erase 2 extra preview pixels</option></select></label>
+<small>Auto works best when the background color surrounds the subject. Use Erase or Restore for fine detail.</small>
+</div>
+<label id=maskViewBox hidden>Mask preview <select id=maskView><option value=overlay>Red overlay</option><option value=white>White</option><option value=black>Black</option><option value=transparent>Transparent</option></select></label>
+<p id=backgroundStatus role=status></p>
+<label hidden id=radiusBox>Brush diameter (% of width)<input id=radius type=range min=1 max=30 value=5></label>
+<label hidden id=tolBox>Color tolerance<input id=tol type=range min=0 max=150 value=35></label>
+<p id=toolHelp></p></div></div>
+<div class=row id=cropSummary><strong id=cropSize></strong><small id=cropOut></small></div>
+<div id=trimPanel>
+<section id=physicalCrop aria-labelledby=physicalCropHeading>
+<h3 id=physicalCropHeading>Crop to physical size</h3>
+<label for=cropUnit>Units<select id=cropUnit><option value=1>Millimeters (mm)</option><option value=25.4>Inches (in)</option></select></label>
+<div class=pair><label>Crop width<input id=cropWidth type=number min=0 step=any inputmode=decimal></label><label>Crop height<input id=cropHeight type=number min=0 step=any inputmode=decimal></label></div>
+<div class=row><button id=fitPhysical class=primary>Fit crop to size</button><button id=freePhysical hidden>Unlock crop shape</button></div>
+<small id=physicalCropHelp role=status>Enter the canvas size and fit the crop. Apply crop will also set the output dimensions.</small>
+</section>
+<div class=pair id=crops></div>
+<div class=row><label><input type=checkbox id=circle> Circular crop</label><button id=epFitCrop>Fit to output ratio</button><button id=epClearCrop>Reset crop</button></div>
+<small>Trim the original by percentage or drag the handles. Rotation and flips appear after Apply.</small>
+</div>
+</div>
+<div class=stage id=mount><div id=editor tabindex=0 role=group aria-label="Crop original. Arrow keys move selection. Use the trim controls."><canvas id=raw></canvas><canvas id=cutout hidden></canvas><canvas id=mask></canvas><div id=box></div></div></div>
+
+</div>
+<canvas id=before hidden></canvas>
+<div id=processed>
+<div class=row id=viewer><label><input type=checkbox id=wipe checked> Before / after</label>
+<label>Loupe <select id=mag><option value=0>Off<option value=1>1×<option value=2>2×<option value=5>5×<option value=10>10×</select></label>
+<label><input type=checkbox id=zoom> Preview pixels at 1:1 · scroll to pan</label>
+</div>
+<div class=stage id=stage><canvas id=result></canvas><div id=divider aria-hidden=true><b>‹ ›</b></div><canvas id=lens hidden width=180 height=180></canvas></div>
+<div id=compareBar><span>Original</span><input type=range id=split min=0 max=100 value=50 aria-label="Original image percentage"><span>Result</span></div>
+<footer><strong id=stats></strong><small id=coverage></small></footer>
+<small id=densityReadout></small><small id=refresh role=status></small><small id=lmsg></small>
+
+</div></section></main>
+<script>@@MODULE:src/editor.js@@</script><script id=tiffDecoder type=text/plain>@@MODULE:src/tiff-decoder.js@@</script><script id=worker type=text/plain>@@MODULE:src/render-worker.js@@</script><script>@@MODULE:src/studio-core.js@@@@MODULE:src/profiles.js@@@@MODULE:src/calibration.js@@@@MODULE:src/project.js@@</script></html>

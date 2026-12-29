@@ -1,0 +1,29 @@
+name: Verify public app
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check bundle and offline safety
+        run: python tools/security_scan.py
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install pillow playwright numpy
+          python -m playwright install --with-deps chromium firefox
+      - name: Core regression tests
+        run: |
+          mkdir -p docs/screenshots
+          python test_background.py
+          python test_physical_crop.py
+          python test_canvas_fit.py
+          python test_tiff.py
+          python test_machine_dpi.py

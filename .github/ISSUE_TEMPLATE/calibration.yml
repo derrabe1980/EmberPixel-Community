@@ -1,0 +1,23 @@
+name: Calibration feedback
+description: Share real-world engraving and DPI test results
+title: "[Calibration]: "
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Machine and setup
+      description: Laser model, head, material, browser and EmberPixel version (no serial numbers).
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test layout and results
+      description: Native rows or combined screening, DPI values, converter behavior, observed result and preferred DPI.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes and optional evidence
+      description: Include only images you may publish. Real-world test results are specific to your setup.

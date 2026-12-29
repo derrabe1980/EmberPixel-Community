@@ -1,0 +1,68 @@
+Calibration sheet sizing: new exports fit within 100 mm width × 150 mm height. Patterns are generated directly at their specified native DPI, not scaled after dithering. PNG resolution metadata and the exact dimensions in the filename and import instructions agree within rounding. If laser software ignores PNG resolution metadata, manually enter those dimensions before engraving. For previous full-size scans, enable the legacy-size checkbox. Large low-DPI enhanced lists may require fewer rows to keep coded labels readable.
+
+EMBERPIXEL  |  FIRST-TIME QUICK START
+Version 2.33.2 alpha
+
+User guide: https://github.com/derrabe1980/EmberPixel-Community/blob/main/USER-MANUAL.md
+All downloads: https://github.com/derrabe1980/EmberPixel-Community/releases
+
+1. OPEN THE APP
+   Download the ZIP from Code > Download ZIP, extract it,
+   and on Windows run Open-EmberPixel.cmd. Or open the HTML in your
+   preferred modern desktop browser. The downloaded app works offline.
+
+2. CALIBRATE DPI FIRST
+   Leave the sample landscape open. Select Profiles & tools > Compare DPI.
+   Use Enhanced targets and choose an evenly spaced range or a custom
+   list of 2–20 supported whole DPI values. For example, 150, 200, 250, 300
+   is an example range, not a recommendation for your machine.
+
+   Prefer Download native DPI rows ZIP. The layout CSV lists the dimensions
+   and positions; each row uses its own actual DPI/interval. A combined
+   PNG is only a screening test because all rows use one carrier grid.
+   Confirm promising candidates on native targets.
+
+   Use approved scrap and established safe machine settings; keep material,
+   focus and other parameters consistent. Preserve the native pixels, exact
+   size and interval. Do not re-dither a binary target. Complete the machine
+   and fixed setup fields in Profiles before loading physical test results.
+
+   Scan/photograph the entire set straight-on and evenly lit, with markers
+   and labels visible. Choose the matching scan type and load the scan in
+   Compare DPI. Check coded labels and sample positions; correct manually
+   if necessary. Analyze rows. Consider tone, contrast and detail estimates
+   alongside the real engraving; retest close candidates and warnings.
+
+3. SAVE YOUR VERIFIED DPI
+   On a confirmed native result choose Store verified machine DPI, or open
+   Machine DPI defaults beside the DPI field. Enter the machine, head,
+   rated power, optional optics and verified DPI. Check verification ONLY
+   after a real native test and store as startup default. Different laser
+   heads need separate records; a project can override DPI. Export the
+   machine defaults JSON before upgrading or moving the app.
+
+4. PREPARE YOUR ARTWORK
+   Image & size: Open image, Crop or Remove background, Apply crop, physical dimensions, DPI.
+   Crop to physical size: choose mm or inches, enter width and height, Fit crop to size, then reposition and Apply crop.
+   Auto erase edge color works best on simple backgrounds; click or brush to clean up.
+   Review the mask and optionally Crop to remaining subject before applying.
+   Material & style: Choose surface, artwork style, dither and polarity.
+   Recommendations: Compare Now and Suggested, apply if useful or adjust.
+   Export: Verify the proof, size and dots, name and download a PNG.
+
+5. CHECK IN YOUR LASER SOFTWARE
+   For pre-dithered PNG, use PIC Convert Bitmap Algorithm > None.
+   Verify canvas size, interval, orientation, polarity and pixel count.
+   The included Check-31x53mm.png is a software-only test: 310 x 530 px,
+   31 x 53 mm, 254 DPI; Density 10 matched that specific earlier PIC
+   Convert test. Whole-mm canvas sizing is automatic. Fill canvas defaults to borderless center crop; choose Preserve image for white padding or Stretch to fit for independent scaling. Do not assume every
+   converter or DPI preserves size; check every job.
+
+6. SAVE AND BACK UP
+   Save project keeps an editable job. Export presets, material profiles
+   and machine defaults separately; browser storage can change with
+   file location or browser. README.txt contains the complete text manual.
+
+EmberPixel is independent image-preparation software. It does not operate
+or configure a laser. Simulations are estimates, not proof of safe or
+optimal engraving. Follow manufacturer guidance and supervise every job.

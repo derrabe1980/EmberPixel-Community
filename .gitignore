@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.zip
+*.log
+playwright-report/
+test-results/
+docs/screenshots/

@@ -4,17 +4,19 @@
 
 EmberPixel is an independent, community-driven tool originally built by Raven Kaw Studios for the Gweike MCore / M-Laser workflow. It also supports other laser workflows that accept prepared raster images.
 
-**Version 2.33.3 — community alpha test build.** Real-world machine and material testing is still in progress. Feedback, forks and contributions are welcome.
+**Version 2.33.4 — Community release.** Real-world machine and material testing is still in progress. Feedback, forks and contributions are welcome.
 
 ## Get started
 
-1. [Download the project ZIP](https://github.com/derrabe1980/EmberPixel-Community/archive/refs/heads/main.zip) or clone the repository.
+1. [Download the latest release](https://github.com/derrabe1980/EmberPixel-Community/releases/latest), or clone the repository to contribute.
 2. Extract the archive and open `index.html` in your preferred modern desktop browser. On Windows, `Open-EmberPixel.cmd` opens your registered default HTTPS browser.
 3. Read the [Illustrated User Guide](USER-MANUAL.md), especially the DPI calibration section, before your first engraving. A printable HTML edition is included at 'docs/guide.html' when you download the current repository ZIP.
 
-No installation, account, password, or internet connection is required to use the extracted app. All image processing and saved settings are local to your browser.
+No installation, account, password, or internet connection is required to use the extracted app. All image processing and saved settings are local to your browser. An optional startup check requests public release metadata from GitHub; it does not send your artwork, settings or project data. Click **Check updates** to review changes, download a new version, or turn off automatic checks. Updates never replace your files automatically.
 
 ## Features
+
+- Automatic version checks with release notes, direct ZIP downloads, a complete changelog link and an offline/manual fallback.
 
 - DPI calibration: enhanced test sheets, native DPI rows, coded-label recognition, scan alignment and verified machine/head profiles.
 - Import photographs, artwork and supported classic TIFF files; crop to dimensions in inches or millimeters, erase backgrounds and adjust tone.

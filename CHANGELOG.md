@@ -1,4 +1,10 @@
-# 2.33.3 community alpha test build
+# 2.33.4 Community release
+
+- Automatically check for newer published Community releases when online; manually recheck or disable startup checks.
+- Review the installed/latest versions and release notes, open the full changelog, and choose whether to download the ZIP. Nothing installs or overwrites files automatically.
+- The only network request is a credentials-free GET to GitHub public release metadata; image processing, projects and settings remain local and available offline.
+
+# 2.33.3 Community release
 
 - Added the generic Pretreated Wood surface: darker-mark preview and optional brightness/coverage recommendations for photos to help preserve tonal separation. Untreated presets, machine DPI, line art and threshold behavior are unchanged.
 - Selecting a surface alone changes the preview; apply Recommendations to change the export. Validate physical results before full jobs.

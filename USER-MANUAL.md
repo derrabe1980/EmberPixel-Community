@@ -1,10 +1,10 @@
 # EmberPixel Illustrated User Manual
 
-**For version 2.33.3 community alpha** · [Download source](https://github.com/derrabe1980/EmberPixel-Community/archive/refs/heads/main.zip) · [Project home](README.md)
+**For version 2.33.4 Community release** · [Latest release](https://github.com/derrabe1980/EmberPixel-Community/releases/latest) · [Project home](README.md)
 
 EmberPixel prepares images for laser engraving in your own desktop browser. This guide starts with establishing a verified engraving DPI, then takes you through your first photo. You do not need to repeat machine calibration for every image.
 
-> **Pre-beta:** Real-world machine validation is still in progress. EmberPixel does not connect to, configure or operate a laser. Follow your machine's documentation, use approved materials and verified layer settings, maintain protection and extraction, and supervise every engraving. Never treat a simulated preview or a test-sheet score as proof of a safe or optimal physical job.
+> **Material and machine safety:** Real-world machine validation is still in progress. EmberPixel does not connect to, configure or operate a laser. Follow your machine's documentation, use approved materials and verified layer settings, maintain protection and extraction, and supervise every engraving. Never treat a simulated preview or a test-sheet score as proof of a safe or optimal physical job.
 
 Some screenshots were captured in earlier alpha builds demonstrating the same controls; the written instructions and newer crop/size screenshots cover the workflow; the Pretreated Wood preset is described below. Any sample DPI rankings shown are illustrations, not machine recommendations.
 
@@ -31,6 +31,10 @@ Calibration sheet sizing: new exports fit within 100 mm width × 150 mm height. 
 4. Choose **Profiles & tools** in the toolbar.
 
 No account or internet connection is needed to use the extracted application.
+
+### Updating EmberPixel
+
+EmberPixel checks for a newer published Community release at startup when online. If one is available, the notice displays the installed and latest versions, the release notes and a link to the full changelog. Choose **Download update (ZIP)** or **Later / Close**. Before extracting a new version, save your project and back up profiles. The browser does not install or overwrite your existing copy automatically. **Check updates** in the header opens this window; uncheck **Automatically check for updates on startup** to disable automatic checks. The only request is a credentials-free public release metadata GET from GitHub; all image processing remains local. Offline or unavailable? Keep editing and check again later.
 
 ![Opening EmberPixel with the sample landscape and Profiles & tools button](docs/screenshots/01-open.jpg)
 

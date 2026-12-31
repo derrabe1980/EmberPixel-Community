@@ -81,7 +81,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         assert export().tobytes() == result.tobytes()
         with page.expect_download() as d: page.click('#saveProject')
         project = d.value.path(); data = json.loads(project.read_text())
-        assert data['appVersion']=='2.33.3' and data['values']['material']=='Pretreated Wood'
+        assert data['appVersion']==Path('VERSION').read_text(encoding='utf-8').strip() and data['values']['material']=='Pretreated Wood'
         assert data['values']['Brightness'] == str(lighter['Brightness'])
         page.evaluate('showStep(2)'); page.select_option('#material',label='Basswood')
         page.set_input_files('#loadProject',project); page.wait_for_function("$('projectStatus').textContent.startsWith('Project restored')")

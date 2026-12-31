@@ -16,7 +16,7 @@ For calibration feedback, include test type (combined screening or native rows),
 4. Install test dependencies with `python -m pip install pillow playwright numpy` and `python -m playwright install chromium firefox`. Run from the repository root, for example `python test_physical_crop.py`. Some legacy regression scripts use /tmp paths and screenshots; run in Linux or WSL for those. Core tests run in CI.
 5. Submit a small, focused pull request explaining the reason, tests, and any limitations. Include changes to docs or tests when applicable.
 
-Keep image processing offline, avoid external network APIs, preserve whole-mm M-Laser exports, do not introduce new machine-control features, and keep native calibration targets within 100 x 150 mm. Preserve project compatibility and browser-local privacy. Never add secrets or private deployment assets.
+Keep image processing offline, do not add external network APIs beyond the isolated public release metadata check, preserve whole-mm M-Laser exports, do not introduce new machine-control features, and keep native calibration targets within 100 x 150 mm. Preserve project compatibility and browser-local privacy. Never add secrets or private deployment assets.
 
 By submitting changes you agree that your contributions are available under the project's GPL-3.0-only license and that you have the right to contribute them. Please identify third-party code and its license before proposing new dependencies.
 

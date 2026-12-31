@@ -1,5 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+PHRpdGxlPkVtYmVyUGl4ZWw8L3RpdGxlPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMxMzE5MUYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iI0ZGNjIyRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDIgOTZDMjEgOTQgOSA4MSA5IDY0QzkgNDIgMzcgMzMgMzYgNVE1NyAxNiA2MSAzNkwyOSA3M0w0NiA2NFY4M0g2MFY5MVE1MSA5NiA0MiA5NloiLz48cGF0aCBmaWxsPSIjRkZBQjM2IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik01MyA2MEw5NCAyM0w3MSA2MFogTTUyIDY1SDY1Vjc4SDUyWiBNNzEgNjZIODJWNzdINzFaIE02NiA4M0g3NVY5Mkg2NlogTTY3IDE2SDc3VjI2SDY3WiBNODMgNkg5MFYxM0g4M1oiLz48L2c+PC9zdmc+">
+<meta http-equiv="Content-Security-Policy" content="connect-src blob: https://api.github.com/repos/derrabe1980/EmberPixel-Community/releases/latest">
 <title>EmberPixel • Offline engraving studio</title>
 <style>
 [hidden]{display:none!important}.stage{grid-template:100% / 100%}*{box-sizing:border-box}body{margin:0;background:#11161c;color:#ebf0e9;font:15px/1.45 system-ui;accent-color:#ffc57f}
@@ -268,9 +269,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  #proof:not(.expanded):not(.cropping) #stage{height:auto;min-height:0;flex:1 1 0}
 }
 #machineDpiState{display:block;overflow-wrap:anywhere;color:#ffcb90}
+#updateDialog{background:#141e28;color:#f5f2ea;border:1px solid #53616b;border-radius:15px;width:min(620px,94vw);max-height:88vh;overflow:auto;padding:18px}#updateDialog::backdrop{background:#050c14bb}#updateDialog a{color:#ffc57f;text-decoration:underline;overflow-wrap:anywhere}#updateDialog .primary{color:#211b14;text-decoration:none;padding:10px 14px;border-radius:8px}#updateNotes{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(35vh,300px);overflow:auto;background:#1b232b;border:1px solid #34404b;border-radius:8px;padding:12px;font:13px/1.5 system-ui;color:#ebf0e9}#updateDialog p{margin:10px 0}#updateDialog #updateReleasePage{margin-right:14px}#checkUpdates{font-size:13px;padding:7px 9px}
 </style>
-<header><img id=brand alt="EmberPixel" width="200" height="34" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OTAgMTAwIiB3aWR0aD0iNTkwIiBoZWlnaHQ9IjEwMCI+PHRpdGxlPkVtYmVyUGl4ZWw8L3RpdGxlPjxwYXRoIGZpbGw9IiNGRjYyMkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQyIDk2QzIxIDk0IDkgODEgOSA2NEM5IDQyIDM3IDMzIDM2IDVRNTcgMTYgNjEgMzZMMjkgNzNMNDYgNjRWODNINjBWOTFRNTEgOTYgNDIgOTZaIi8+PHBhdGggZmlsbD0iI0ZGQUIzNiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTMgNjBMOTQgMjNMNzEgNjBaIE01MiA2NUg2NVY3OEg1MlogTTcxIDY2SDgyVjc3SDcxWiBNNjYgODNINzVWOTJINjZaIE02NyAxNkg3N1YyNkg2N1ogTTgzIDZIOTBWMTNIODNaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0IDE5KSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+PHBhdGggZmlsbD0iI0ZGRjdFQiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAwSDQ0VjEySDE0VjI2SDQxVjM4SDE0VjUySDQ1VjY0SDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDApIj48cGF0aCBmaWxsPSIjRkZGN0VCIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDEzVjIyUTE4IDE1IDI4IDE1UTM4IDE1IDQyIDIzUTQ4IDE1IDU5IDE1UTc3IDE1IDc3IDM1VjY0SDYzVjM3UTYzIDI2IDU0IDI2UTQ1IDI2IDQ1IDM4VjY0SDMyVjM3UTMyIDI2IDIzIDI2UTE0IDI2IDE0IDM4VjY0SDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNyAwKSI+PHBhdGggZmlsbD0iI0ZGRjdFQiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAtM0gxNFYyMlExOSAxNSAyOSAxNUM1OCAxNSA1OCA2NSAyOSA2NVExOSA2NSAxMyA1OFY2NEgwWk0xMyA0MEMxMyA1OCAzNyA1OCAzNyA0MEMzNyAyMiAxMyAyMiAxMyA0MFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkyIDApIj48cGF0aCBmaWxsPSIjRkZGN0VCIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMyA0NEMxNCA1NiAzMCA1OCAzNSA1MEw0NyA1NEMzNyA3MyAwIDY4IDAgNDBDMCA2IDUxIDYgNDggNDRaTTEzIDM1SDM1QzMzIDIyIDE1IDIyIDEzIDM1WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDYgMCkiPjxwYXRoIGZpbGw9IiNGRkY3RUIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMTZIMTNWMjVRMTggMTQgMzEgMTVWMjlRMTQgMjcgMTQgNDRWNjRIMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgzIDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDBIMjZDNTkgMCA1OSA0NCAyNiA0NEgxNFY2NEgwWk0xNCAxMlYzMkgyNUM0MCAzMiA0MCAxMiAyNSAxMloiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM5IDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDE0VjY0SDBaTTAgLTNIMTRWMTBIMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU4IDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDE2TDI1IDMwTDM0IDE2SDUwTDMzIDM5TDUxIDY0SDM1TDI1IDQ5TDE1IDY0SC0xTDE3IDM5WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTAgMCkiPjxwYXRoIGZpbGw9IiNGRjYyMkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEzIDQ0QzE0IDU2IDMwIDU4IDM1IDUwTDQ3IDU0QzM3IDczIDAgNjggMCA0MEMwIDYgNTEgNiA0OCA0NFpNMTMgMzVIMzVDMzMgMjIgMTUgMjIgMTMgMzVaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2NCAwKSI+PHBhdGggZmlsbD0iI0ZGNjIyRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAtM0gxNFY2NEgwWiIvPjwvZz48L2c+PC9zdmc+"><small>2.33.3 · LOCAL PROCESSING · ALPHA</small><label class=pick>Open image<input type=file id=file accept="image/*,.tif,.tiff" aria-label="Open image"></label>
-<button id=openStudio>Profiles & tools</button><button id=saveProject>Save project</button><label class=pick>Open project<input type=file id=loadProject accept=".json,.emberpixel" aria-label="Open EmberPixel project"></label><small id=projectStatus role=status aria-live=polite></small><button id=undo title="Ctrl+Z">Undo</button><button id=redo title="Ctrl+Y">Redo</button><small id=nameTag>Sample landscape · drop an image here</small><strong role=status id=status></strong><div id=welcome hidden>New to EmberPixel? Start with the sample landscape. <button id=tour>Take the tour</button> <button id=dismiss>Skip</button></div></header><dialog id=studio aria-label="EmberPixel tools">
+<header><img id=brand alt="EmberPixel" width="200" height="34" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OTAgMTAwIiB3aWR0aD0iNTkwIiBoZWlnaHQ9IjEwMCI+PHRpdGxlPkVtYmVyUGl4ZWw8L3RpdGxlPjxwYXRoIGZpbGw9IiNGRjYyMkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQyIDk2QzIxIDk0IDkgODEgOSA2NEM5IDQyIDM3IDMzIDM2IDVRNTcgMTYgNjEgMzZMMjkgNzNMNDYgNjRWODNINjBWOTFRNTEgOTYgNDIgOTZaIi8+PHBhdGggZmlsbD0iI0ZGQUIzNiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTMgNjBMOTQgMjNMNzEgNjBaIE01MiA2NUg2NVY3OEg1MlogTTcxIDY2SDgyVjc3SDcxWiBNNjYgODNINzVWOTJINjZaIE02NyAxNkg3N1YyNkg2N1ogTTgzIDZIOTBWMTNIODNaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0IDE5KSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+PHBhdGggZmlsbD0iI0ZGRjdFQiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAwSDQ0VjEySDE0VjI2SDQxVjM4SDE0VjUySDQ1VjY0SDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDApIj48cGF0aCBmaWxsPSIjRkZGN0VCIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDEzVjIyUTE4IDE1IDI4IDE1UTM4IDE1IDQyIDIzUTQ4IDE1IDU5IDE1UTc3IDE1IDc3IDM1VjY0SDYzVjM3UTYzIDI2IDU0IDI2UTQ1IDI2IDQ1IDM4VjY0SDMyVjM3UTMyIDI2IDIzIDI2UTE0IDI2IDE0IDM4VjY0SDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNyAwKSI+PHBhdGggZmlsbD0iI0ZGRjdFQiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAtM0gxNFYyMlExOSAxNSAyOSAxNUM1OCAxNSA1OCA2NSAyOSA2NVExOSA2NSAxMyA1OFY2NEgwWk0xMyA0MEMxMyA1OCAzNyA1OCAzNyA0MEMzNyAyMiAxMyAyMiAxMyA0MFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkyIDApIj48cGF0aCBmaWxsPSIjRkZGN0VCIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMyA0NEMxNCA1NiAzMCA1OCAzNSA1MEw0NyA1NEMzNyA3MyAwIDY4IDAgNDBDMCA2IDUxIDYgNDggNDRaTTEzIDM1SDM1QzMzIDIyIDE1IDIyIDEzIDM1WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDYgMCkiPjxwYXRoIGZpbGw9IiNGRkY3RUIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMTZIMTNWMjVRMTggMTQgMzEgMTVWMjlRMTQgMjcgMTQgNDRWNjRIMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgzIDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDBIMjZDNTkgMCA1OSA0NCAyNiA0NEgxNFY2NEgwWk0xNCAxMlYzMkgyNUM0MCAzMiA0MCAxMiAyNSAxMloiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM5IDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDE0VjY0SDBaTTAgLTNIMTRWMTBIMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU4IDApIj48cGF0aCBmaWxsPSIjRkY2MjJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE2SDE2TDI1IDMwTDM0IDE2SDUwTDMzIDM5TDUxIDY0SDM1TDI1IDQ5TDE1IDY0SC0xTDE3IDM5WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTAgMCkiPjxwYXRoIGZpbGw9IiNGRjYyMkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEzIDQ0QzE0IDU2IDMwIDU4IDM1IDUwTDQ3IDU0QzM3IDczIDAgNjggMCA0MEMwIDYgNTEgNiA0OCA0NFpNMTMgMzVIMzVDMzMgMjIgMTUgMjIgMTMgMzVaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2NCAwKSI+PHBhdGggZmlsbD0iI0ZGNjIyRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAtM0gxNFY2NEgwWiIvPjwvZz48L2c+PC9zdmc+"><small>2.33.4 · LOCAL PROCESSING · COMMUNITY</small><button id=checkUpdates>Check updates</button><label class=pick>Open image<input type=file id=file accept="image/*,.tif,.tiff" aria-label="Open image"></label>
+<button id=openStudio>Profiles & tools</button><button id=saveProject>Save project</button><label class=pick>Open project<input type=file id=loadProject accept=".json,.emberpixel" aria-label="Open EmberPixel project"></label><small id=projectStatus role=status aria-live=polite></small><button id=undo title="Ctrl+Z">Undo</button><button id=redo title="Ctrl+Y">Redo</button><small id=nameTag>Sample landscape · drop an image here</small><strong role=status id=status></strong><div id=welcome hidden>New to EmberPixel? Start with the sample landscape. <button id=tour>Take the tour</button> <button id=dismiss>Skip</button></div></header><dialog id=updateDialog aria-labelledby=updateHeading>
+ <h2 id=updateHeading>EmberPixel updates</h2><div class=row><small>Installed: <strong id=updateInstalled></strong></small><small>Latest: <strong id=updateLatest>Not checked</strong></small></div>
+ <p id=updateStatus role=status aria-live=polite>Check for the latest published release.</p>
+ <pre id=updateNotes hidden aria-label="Release changelog"></pre>
+ <p><a id=updateReleasePage hidden target=_blank rel="noopener noreferrer">Release details</a> <a id=updateChangelog hidden target=_blank rel="noopener noreferrer">Full change history</a></p>
+ <p>Downloading an update does not replace your current copy. Save your project and back up profiles first, extract the new ZIP, and open its launcher or index.html.</p>
+ <label><input type=checkbox id=autoUpdateCheck checked> Automatically check for updates on startup</label>
+ <p>Checks request only public release information from GitHub. Images, projects and settings stay on this device. The app works offline.</p>
+ <div class=row><a id=updateDownload class=primary hidden target=_blank rel="noopener noreferrer">Download update (ZIP)</a><button id=refreshUpdates>Check again</button><button id=closeUpdates>Later / Close</button></div>
+ </dialog>
+<dialog id=studio aria-label="EmberPixel tools">
 <style>
 #studio{background:#141e28;color:#f5f2ea;border:1px solid #53616b;border-radius:15px;width:min(610px,94vw);max-height:88vh;overflow:auto;padding:18px;box-sizing:border-box}
 #studio::backdrop{background:#050c14bb}#studio nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}#studio [aria-pressed=true]{color:#ffbc74;border-color:#ff984a}
@@ -3236,7 +3248,7 @@ function drawTrials(){
 }
 $('clearTrials').onclick=()=>{if(confirm('Clear all comparison results?')){trials.clear();drawTrials()}}
 $('previewReport').onclick=()=>{
- const report={app:'EmberPixel 2.33.3 alpha',category:$('category').value,equipment:$('rig').value,steps:$('repro').value,result:$('observed').value}
+ const report={app:'EmberPixel 2.33.4 community',category:$('category').value,equipment:$('rig').value,steps:$('repro').value,result:$('observed').value}
  if($('diagnostics').checked)Object.assign(report,{browser:navigator.userAgent,platform:navigator.platform,settings:readFields([...styles,'artStyle','w','h','unit'])})
  $('reportText').value=JSON.stringify(report,null,2)
 }
@@ -3308,7 +3320,7 @@ $('saveProject').onclick=async()=>{
   for(const l of layerCopy){const {image,...rest}=l;savedLayers.push({...rest,image:image?await encodeProjectImage(image):null})}
   const savedStrokes=[];
   for(const a of strokeCopy)savedStrokes.push(a.tool===2?{tool:2,area:await encodeProjectImage(a.area)}:{tool:a.tool,width:a.width,points:a.points.map(p=>[...p])});
-  const data={emberPixelProject:1,appVersion:'2.33.3',values,sourceName,sourcePng,layers:savedLayers,strokes:savedStrokes,state,meta,focus,curve};
+  const data={emberPixelProject:1,appVersion:'2.33.4',values,sourceName,sourcePng,layers:savedLayers,strokes:savedStrokes,state,meta,focus,curve};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   if(blob.size>180000000)throw Error('Project exceeds 180 MB. Reduce source/layer sizes or save a smaller copy.');
   if(ticket!==projectEpoch)throw Error('Project changed while saving; try again.');
@@ -3372,4 +3384,73 @@ for(let i=0;i<4;i++){
  }}
 $('boot').hidden=true
 initializeMachineDpi();drawSource();schedule()
+</script><script>// The only network activity in the Community app: opt-out public release metadata.
+// No local file, project, preferences, settings, or identifying parameters are sent.
+(()=>{
+ 'use strict';
+ const installedVersion = '2.33.4';
+ const repo='https://github.com/derrabe1980/EmberPixel-Community';
+ const preferenceKey='emberpixel.update.auto';
+ const get=id=>document.getElementById(id);
+ const dialog=get('updateDialog'), trigger=get('checkUpdates'), auto=get('autoUpdateCheck');
+ const status=get('updateStatus'), latest=get('updateLatest'), notes=get('updateNotes');
+ const download=get('updateDownload'), release=get('updateReleasePage'), history=get('updateChangelog');
+ let busy=false,available=false;
+ get('updateInstalled').textContent=installedVersion;
+ try{auto.checked=localStorage.getItem(preferenceKey)!=='off'}catch{auto.checked=true}
+ auto.addEventListener('change',()=>{try{localStorage.setItem(preferenceKey,auto.checked?'on':'off')}catch{}});
+
+ function parseVersion(tag){
+  if(typeof tag!=='string'||!/^v(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})$/.test(tag))return null;
+  return tag.slice(1).split('.').map(Number);
+ }
+ function isNewer(candidate,current){
+  for(let i=0;i<3;i++){if(candidate[i]!==current[i])return candidate[i]>current[i]}
+  return false;
+ }
+ function clearResult(){
+  available=false;trigger.textContent='Check updates';latest.textContent='Not checked';
+  notes.textContent='';notes.hidden=true;download.hidden=release.hidden=history.hidden=true;
+  for(const link of [download,release,history])link.removeAttribute('href');
+ }
+ function openDialog(){if(!dialog.open&&!document.querySelector('dialog[open]'))dialog.showModal()}
+ async function check(manual){
+  if(manual)openDialog();
+  if(busy)return;
+  busy=true;get('refreshUpdates').disabled=true;clearResult();
+  status.textContent='Checking GitHub for the latest release…';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),6000);
+  try{
+   if(navigator.onLine===false){status.textContent='Offline — you can keep working and check again when connected.';return}
+   const response=await fetch('https://api.github.com/repos/derrabe1980/EmberPixel-Community/releases/latest',{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal});
+   if(!response.ok)throw Error('release unavailable');
+   const data=await response.json(), version=parseVersion(data?.tag_name), current=parseVersion('v'+installedVersion);
+   if(!version||data.draft!==false||data.prerelease!==false)throw Error('invalid release metadata');
+   latest.textContent=data.tag_name.slice(1);
+   available=isNewer(version,current);
+   if(!available){status.textContent=isNewer(current,version)?'Your installed version is newer than the published release.':'You are up to date.';return}
+   status.textContent='A newer version is available. Would you like to download it?';
+   trigger.textContent='Update available';
+   // Release notes are untrusted text. Never render remote HTML, scripts or URLs.
+   const body=typeof data.body==='string'?data.body.trim().slice(0,24000):'';
+   notes.textContent=body||'No notes were supplied for this release. Open the release page for details.';
+   notes.hidden=false;
+   const tag='v'+version.join('.');
+   download.href=repo+'/archive/refs/tags/'+tag+'.zip';
+   release.href=repo+'/releases/tag/'+tag;
+   history.href=repo+'/blob/'+tag+'/CHANGELOG.md';
+   download.hidden=release.hidden=history.hidden=false;
+   // Don't replace another open modal or interrupt an active tool.
+   if(auto.checked||manual)openDialog();
+  }catch{
+   status.textContent='Could not check for updates. EmberPixel still works offline; try again later.';
+  }finally{clearTimeout(timer);busy=false;get('refreshUpdates').disabled=false}
+ }
+ trigger.addEventListener('click',()=>{openDialog();if(!available)check(true)});
+ get('refreshUpdates').addEventListener('click',()=>check(true));
+ get('closeUpdates').addEventListener('click',()=>dialog.close());
+ const start=()=>{if(auto.checked)check(false);else status.textContent='Automatic checks are off. You can check manually any time.'};
+ if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+})();
 </script></html>

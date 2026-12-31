@@ -31,3 +31,4 @@ jobs:
           python test_basswood.py
           python test_surfaces.py
           python test_analysis.py
+          python test_updates.py

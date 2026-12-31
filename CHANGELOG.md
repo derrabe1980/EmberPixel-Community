@@ -1,3 +1,8 @@
+# 2.33.3 community alpha test build
+
+- Added the generic Pretreated Wood surface: darker-mark preview and optional brightness/coverage recommendations for photos to help preserve tonal separation. Untreated presets, machine DPI, line art and threshold behavior are unchanged.
+- Selecting a surface alone changes the preview; apply Recommendations to change the export. Validate physical results before full jobs.
+
 # Public community release: 2.33.2
 
 First GPL-3.0 open-source snapshot. Application version and behavior unchanged from the tested alpha.

@@ -41,6 +41,7 @@ const materials=[
  ['Black slate','#2c3338','#dedad2','stone'],
  ['White tile','#f0f2f3','#181b20'],
  ['Basswood','#f8ebd2','#ac7f50','wood'],
+ ['Pretreated Wood','#f5e4c5','#25221e','wood'],
  ['Walnut','#75492f','#291811','wood'],
  ['MDF','#bc8c58','#49301d','stone'],
  ['Tan leather','#bd7141','#412116','stone'],
@@ -370,6 +371,7 @@ function viewProof(){
  updateDpiAdvice()
  if(profile){paper=profile.paper;ink=profile.ink}
  $('bassNote').hidden=!bass;$('spreadNote').hidden=bass
+ $('pretreatedNote').hidden=title!=='Pretreated Wood'
  const pale=light(ink)>light(paper),inv=$('invert').checked
  $('colors').hidden=!custom
  $('surfaceTools').hidden=!n
@@ -849,7 +851,7 @@ document.addEventListener('keydown',e=>{
 // its own tone changes back into the next analysis.
 const profiles={
  'Raw output':[0,0],'Birch':[.6,25],'Black slate':[.25,15],
- 'White tile':[.15,10],'Basswood':[1,35],'Walnut':[.75,30],
+ 'White tile':[.15,10],'Basswood':[1,35],'Pretreated Wood':[1,20],'Walnut':[.75,30],
  'MDF':[.8,30],'Tan leather':[.7,30],'Black anodized aluminum':[.1,8],
  'Black acrylic':[.2,12],'Glass on dark backing':[.25,15],'Custom colors':[0,0]
 }
@@ -948,6 +950,14 @@ function analyzeSource(stats){
    v.Gamma=+(v.Gamma+correction*.42).toFixed(2)
   }
  }
+ // Dark-mark wood benefits from modest exposure lift and fewer closely spaced dots.
+ // Leave binary/line art and threshold patterns alone so fine outlines remain intact.
+ const pretreatedPhoto=surface==='Pretreated Wood'&&!gentle&&!graphic&&!binary&&!invert
+ if(pretreatedPhoto){
+  const lift=Math.round(5+5*bound((170-mean)/120,0,1))
+  v.Brightness=bound(v.Brightness+lift,3,14)
+  if(!gray)v.keep=Math.max(78,v.keep-Math.round(3+2*bound(dense/.5,0,1)))
+ }
  if(hard)v.cut=invert?256-threshold:threshold
  if(gray)delete v.keep
  if(!surface||surface==='Raw output')delete v.spread
@@ -966,6 +976,8 @@ function analyzeSource(stats){
   Math.abs(diff)<12?'The surface and mark colors are very similar. Check their contrast.':
   invert?'This preview assumes a lighter mark. Inversion places dots in highlights.':'This preview assumes a darker mark. Dots go in shadows.',
   bassPhoto?'Basswood uses less shadow lift and more local contrast to separate nearby tones.':'',
+  pretreatedPhoto?'Pretreated Wood assumes darker marks. A modest brightness lift'+(gray?'':' and lower dot coverage')+' helps preserve tonal detail. Check the raw output and validate on your material.':'',
+  surface==='Pretreated Wood'&&!pretreatedPhoto?'Pretreated Wood leaves line art, threshold and other non-photographic tone recommendations unchanged.':'',
   profile?'The strip photo adjusts gamma using the measured 50% patch.':'',
   relief&&!line?'Reduced coverage leaves space between dense marks.':'',
   binary&&edge>.24?'This may already be dithered. Check raw dots at the original resolution.':'',

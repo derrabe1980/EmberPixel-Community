@@ -484,7 +484,7 @@ function drawTrials(){
 }
 $('clearTrials').onclick=()=>{if(confirm('Clear all comparison results?')){trials.clear();drawTrials()}}
 $('previewReport').onclick=()=>{
- const report={app:'EmberPixel 2.33.2 alpha',category:$('category').value,equipment:$('rig').value,steps:$('repro').value,result:$('observed').value}
+ const report={app:'EmberPixel 2.33.3 alpha',category:$('category').value,equipment:$('rig').value,steps:$('repro').value,result:$('observed').value}
  if($('diagnostics').checked)Object.assign(report,{browser:navigator.userAgent,platform:navigator.platform,settings:readFields([...styles,'artStyle','w','h','unit'])})
  $('reportText').value=JSON.stringify(report,null,2)
 }

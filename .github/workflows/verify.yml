@@ -27,3 +27,7 @@ jobs:
           python test_canvas_fit.py
           python test_tiff.py
           python test_machine_dpi.py
+          python test_pretreated_wood.py
+          python test_basswood.py
+          python test_surfaces.py
+          python test_analysis.py

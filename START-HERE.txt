@@ -1,7 +1,7 @@
 Calibration sheet sizing: new exports fit within 100 mm width × 150 mm height. Patterns are generated directly at their specified native DPI, not scaled after dithering. PNG resolution metadata and the exact dimensions in the filename and import instructions agree within rounding. If laser software ignores PNG resolution metadata, manually enter those dimensions before engraving. For previous full-size scans, enable the legacy-size checkbox. Large low-DPI enhanced lists may require fewer rows to keep coded labels readable.
 
 EMBERPIXEL  |  FIRST-TIME QUICK START
-Version 2.33.2 alpha
+Version 2.33.3 alpha
 
 User guide: https://github.com/derrabe1980/EmberPixel-Community/blob/main/USER-MANUAL.md
 All downloads: https://github.com/derrabe1980/EmberPixel-Community/releases
@@ -46,7 +46,7 @@ All downloads: https://github.com/derrabe1980/EmberPixel-Community/releases
    Crop to physical size: choose mm or inches, enter width and height, Fit crop to size, then reposition and Apply crop.
    Auto erase edge color works best on simple backgrounds; click or brush to clean up.
    Review the mask and optionally Crop to remaining subject before applying.
-   Material & style: Choose surface, artwork style, dither and polarity.
+   Material & style: Choose surface, artwork style, dither and polarity. For darker marks on pretreated wood, select Pretreated Wood and review/apply Recommendations. Test on a small piece first.
    Recommendations: Compare Now and Suggested, apply if useful or adjust.
    Export: Verify the proof, size and dots, name and download a PNG.
 

@@ -4,7 +4,7 @@
 
 EmberPixel is an independent, community-driven tool originally built by Raven Kaw Studios for the Gweike MCore / M-Laser workflow. It also supports other laser workflows that accept prepared raster images.
 
-**Version 2.33.2 — public community alpha.** Real-world machine and material testing is still in progress. Feedback, forks and contributions are welcome.
+**Version 2.33.3 — community alpha test build.** Real-world machine and material testing is still in progress. Feedback, forks and contributions are welcome.
 
 ## Get started
 
@@ -18,6 +18,7 @@ No installation, account, password, or internet connection is required to use th
 
 - DPI calibration: enhanced test sheets, native DPI rows, coded-label recognition, scan alignment and verified machine/head profiles.
 - Import photographs, artwork and supported classic TIFF files; crop to dimensions in inches or millimeters, erase backgrounds and adjust tone.
+- Optional Pretreated Wood photo compensation for darker marks and reduced dot coverage; physical results require validation.
 - Multiple dithering patterns, polarity, material simulations, before/after preview, loupe, undo/redo and editable projects.
 - Whole-mm M-Laser exports with borderless proportional Fill canvas by default, optional Preserve image or Stretch to fit modes.
 - Export PNG, BMP, compatible SVG or tiled PNGs. Native calibration targets fit within 100 x 150 mm.

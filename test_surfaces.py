@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
   page.check('#invert')
   inverted=ImageOps.invert(src).tobytes()
   assert get().tobytes()==inverted
-  for i in range(1,12):
+  for i in range(1,page.locator('#material option').count()):
    page.select_option('#material',index=i)
    assert get().tobytes()==inverted
   page.select_option('#material',label='Black anodized aluminum')

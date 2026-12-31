@@ -1,7 +1,7 @@
 Calibration sheet sizing: new exports fit within 100 mm width × 150 mm height. Patterns are generated directly at their specified native DPI, not scaled after dithering. PNG resolution metadata and the exact dimensions in the filename and import instructions agree within rounding. If laser software ignores PNG resolution metadata, manually enter those dimensions before engraving. For previous full-size scans, enable the legacy-size checkbox. Large low-DPI enhanced lists may require fewer rows to keep coded labels readable.
 
 EMBERPIXEL  |  FIRST-TIME QUICK START
-Version 2.33.3 alpha
+Version 2.33.4 Community release
 
 User guide: https://github.com/derrabe1980/EmberPixel-Community/blob/main/USER-MANUAL.md
 All downloads: https://github.com/derrabe1980/EmberPixel-Community/releases
@@ -66,3 +66,5 @@ All downloads: https://github.com/derrabe1980/EmberPixel-Community/releases
 EmberPixel is independent image-preparation software. It does not operate
 or configure a laser. Simulations are estimates, not proof of safe or
 optimal engraving. Follow manufacturer guidance and supervise every job.
+
+UPDATES: Click Check updates to see the latest published release and changelog. Automatic startup checks are optional; the app works offline. Download and extract new ZIPs manually after saving your projects and backing up profiles. No artwork or settings are sent.

@@ -64,7 +64,7 @@ $('saveProject').onclick=async()=>{
   for(const l of layerCopy){const {image,...rest}=l;savedLayers.push({...rest,image:image?await encodeProjectImage(image):null})}
   const savedStrokes=[];
   for(const a of strokeCopy)savedStrokes.push(a.tool===2?{tool:2,area:await encodeProjectImage(a.area)}:{tool:a.tool,width:a.width,points:a.points.map(p=>[...p])});
-  const data={emberPixelProject:1,appVersion:'2.33.3',values,sourceName,sourcePng,layers:savedLayers,strokes:savedStrokes,state,meta,focus,curve};
+  const data={emberPixelProject:1,appVersion:'2.33.4',values,sourceName,sourcePng,layers:savedLayers,strokes:savedStrokes,state,meta,focus,curve};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   if(blob.size>180000000)throw Error('Project exceeds 180 MB. Reduce source/layer sizes or save a smaller copy.');
   if(ticket!==projectEpoch)throw Error('Project changed while saving; try again.');

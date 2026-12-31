@@ -5,11 +5,11 @@ Online guide: https://github.com/derrabe1980/EmberPixel-Community/blob/main/USER
 
 EmberPixel User Manual
 
-For version 2.33.3 alpha · Project home · Downloads (https://github.com/derrabe1980/EmberPixel-Community/releases)
+For version 2.33.4 Community release · Project home · Downloads (https://github.com/derrabe1980/EmberPixel-Community/releases)
 
 EmberPixel prepares images for laser engraving in your own desktop browser. This guide starts with establishing a verified engraving DPI, then takes you through your first photo. You do not need to repeat machine calibration for every image.
 
-> Pre-beta: Real-world machine validation is still in progress. EmberPixel does not connect to, configure or operate a laser. Follow your machine's documentation, use approved materials and verified layer settings, maintain protection and extraction, and supervise every engraving. Never treat a simulated preview or a test-sheet score as proof of a safe or optimal physical job.
+> Material and machine safety: Real-world machine validation is still in progress. EmberPixel does not connect to, configure or operate a laser. Follow your machine's documentation, use approved materials and verified layer settings, maintain protection and extraction, and supervise every engraving. Never treat a simulated preview or a test-sheet score as proof of a safe or optimal physical job.
 
 Contents
 
@@ -32,6 +32,8 @@ Contents
 4. You should see the sample landscape. Leave it in place for now; you do not need to upload a photo before calibrating.
 
 No install, account or internet connection is required to use a downloaded app. A modern desktop Firefox or Chromium-based browser is recommended. The community repository is public.
+
+Updating EmberPixel: When online, a startup check requests public release information from GitHub. Use Check updates to read release notes, access the full changelog, download a new ZIP, or turn off automatic checks. Save projects and back up profiles before opening the new copy; your existing files are never overwritten automatically. No image, project, or settings data is sent.
 
 Find Profiles & tools in the top toolbar. It opens the calibration and profile tools independently of your artwork.
 

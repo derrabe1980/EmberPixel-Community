@@ -1,12 +1,12 @@
 # EmberPixel Illustrated User Manual
 
-**For version 2.33.2 public community alpha** · [Download source](https://github.com/derrabe1980/EmberPixel-Community/archive/refs/heads/main.zip) · [Project home](README.md)
+**For version 2.33.3 community alpha** · [Download source](https://github.com/derrabe1980/EmberPixel-Community/archive/refs/heads/main.zip) · [Project home](README.md)
 
 EmberPixel prepares images for laser engraving in your own desktop browser. This guide starts with establishing a verified engraving DPI, then takes you through your first photo. You do not need to repeat machine calibration for every image.
 
 > **Pre-beta:** Real-world machine validation is still in progress. EmberPixel does not connect to, configure or operate a laser. Follow your machine's documentation, use approved materials and verified layer settings, maintain protection and extraction, and supervise every engraving. Never treat a simulated preview or a test-sheet score as proof of a safe or optimal physical job.
 
-Some screenshots were captured in earlier alpha builds demonstrating the same controls; the written instructions and newer crop/size screenshots cover 2.33.2. Any sample DPI rankings shown are illustrations, not machine recommendations.
+Some screenshots were captured in earlier alpha builds demonstrating the same controls; the written instructions and newer crop/size screenshots cover the workflow; the Pretreated Wood preset is described below. Any sample DPI rankings shown are illustrations, not machine recommendations.
 
 ## Contents
 
@@ -25,7 +25,7 @@ Calibration sheet sizing: new exports fit within 100 mm width × 150 mm height. 
 
 ### 1A. Open the app locally
 
-1. Open the [public 2.33.2 release](https://github.com/derrabe1980/EmberPixel-Community/releases/tag/v2.33.2) and download **Source code (zip)**, or use **Code > Download ZIP** from the repository.
+1. Download the desired build using **Code > Download ZIP** on its branch, or choose a packaged version from [Releases](https://github.com/derrabe1980/EmberPixel-Community/releases).
 2. Extract the ZIP. Open `index.html` in a current desktop browser (Firefox or Chromium). Windows users can run `Open-EmberPixel.cmd` to use their default browser.
 3. The sample landscape opens. Leave it in place while calibrating; you do not need to upload a photo.
 4. Choose **Profiles & tools** in the toolbar.
@@ -163,6 +163,8 @@ In **Image & size**, select **Remove background**. Choose **Auto erase edge colo
 1. Open **Material & style**.
 2. Select **Surface** to estimate how the marks may appear on the intended material (for example, Basswood). A simulated surface, grain and dot spread do not change the exported pixels. They are visual estimates, not proof of the engraving depth or shade.
 3. Choose an artwork style or leave auto-detection on. Choose a dithering pattern. For a light mark on a dark material, consider **Invert image**. It changes actual output; check **Show raw dots** to inspect polarity and avoid double inversion.
+
+**Pretreated Wood (2.33.3):** For wood that produces especially dark marks, choose **Pretreated Wood**, open **Recommendations**, and review and apply the suggested processing changes. The preset lifts photo brightness and reduces dither dot coverage; compare **Show raw dots** and test on a small piece of the same material before engraving a full image. Selecting the surface alone only changes the simulated preview. Line art and threshold output keep their usual recommendations.
 
 Dithering turns gray tones into a pattern of dark/light marks. Use the visual preview to compare, then verify on scrap.
 

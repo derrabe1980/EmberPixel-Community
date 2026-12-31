@@ -52,10 +52,10 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
         assert export().histogram()[0]<cut.histogram()[0]
         p.click('#presets summary')
         f=download('savePreset')
-        data=json.loads(f.read_text())
+        data=json.loads(f.read_text(encoding="utf-8"))
         assert data['settings']['keep']=='75' and data['settings']['compress']=='40'
         for k in ('keep','compress'):del data['settings'][k]
-        old=Path(temp)/'old.json';old.write_text(json.dumps(data))
+        old=Path(temp)/'old.json';old.write_text(json.dumps(data),encoding="utf-8")
         p.set_input_files('#loadPreset',old)
         p.wait_for_function("document.querySelector('#pmsg').textContent.includes('old.json')")
         assert export().tobytes()==full.tobytes()

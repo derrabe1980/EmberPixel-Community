@@ -5,7 +5,7 @@ Online guide: https://github.com/derrabe1980/EmberPixel-Community/blob/main/USER
 
 EmberPixel User Manual
 
-For version 2.33.2 alpha · Project home · Downloads (https://github.com/derrabe1980/EmberPixel-Community/releases)
+For version 2.33.3 alpha · Project home · Downloads (https://github.com/derrabe1980/EmberPixel-Community/releases)
 
 EmberPixel prepares images for laser engraving in your own desktop browser. This guide starts with establishing a verified engraving DPI, then takes you through your first photo. You do not need to repeat machine calibration for every image.
 
@@ -132,6 +132,8 @@ Crop in the preview, with trimming controls at the left. Apply before continuing
 1. Open Material & style.
 2. Select Surface to estimate how the marks may appear on the intended material (for example, Basswood). A simulated surface, grain and dot spread do not change the exported pixels. They are visual estimates, not proof of the engraving depth or shade.
 3. Choose an artwork style or leave auto-detection on. Choose a dithering pattern. For a light mark on a dark material, consider Invert image. It changes actual output; check Show raw dots to inspect polarity and avoid double inversion.
+
+PRETREATED WOOD (2.33.3): For wood that produces especially dark marks, choose Pretreated Wood, open Recommendations, and review and apply the suggested processing changes. The preset lifts photo brightness and reduces dither dot coverage; compare Show raw dots and test on a small piece of the same material before engraving a full image. Selecting the surface alone only changes the simulated preview. Line art and threshold output keep their usual recommendations.
 
 Dithering turns gray tones into a pattern of dark/light marks. Use the visual preview to compare, then verify on scrap.
 
